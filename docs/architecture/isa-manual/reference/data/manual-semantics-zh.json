@@ -24261,6 +24261,62 @@
       "source_commit": "a89a53d48f5708328be609fe2e6296ac8bdb4bc2",
       "source_path": "asl/scalar/amo/LD.AND.asl"
     },
+    "ld_clr_32_2a46b3003480": {
+      "mnemonic": "LD.CLR",
+      "reader_path": "docs/site/i18n/zh-CN/docusaurus-plugin-content-docs-reference/current/scalar/amo/LD.CLR.md",
+      "roles": {
+        "constraints": {
+          "heading": "合法性与故障",
+          "statements": [
+            "地址必须是 8 的倍数。",
+            "地址不是 8 的倍数时报告 Fault_DataAlignment，在加载之前、以原始地址报告。",
+            "地址超出允许区域时报告 Fault_DataPage。",
+            "译码失败或所选 T 或 U 源不可用时报告 Fault_IllegalInstruction，在任何效果之前引发。"
+          ]
+        },
+        "effects": {
+          "heading": "效果",
+          "statements": [
+            "一次完成的执行写入 8 字节、记录一个 write_performed 为 true 的原子事件、发布执行前的双字，并让 TPC 前进 4 字节。"
+          ]
+        },
+        "example": {
+          "heading": "非规范示例",
+          "statements": [
+            "本示例只展示一种已接受写法；下方生成的契约仍是权威来源。",
+            "ld.and [a0], a1, ->a2 在 a0 存放 8 字节对齐地址时就地执行按位清除。若 [a0] 存放 0xf0f0f0f0f0f0f0f0 且 a1 存放 0x0ff00ff00ff00ff0，该位置得到 0xf000f000f000f000，a2 得到 0xf0f0f0f0f0f0f0f0。"
+          ]
+        },
+        "inputs-outputs": {
+          "heading": "字段与操作数角色",
+          "statements": [
+            "RegDst 是位于指令位 7..11 的 5 位字段，SrcL 位于位 15..19，SrcR 位于位 20..24，rl 位于位 25，aq 位于位 26，far 位于位 27。",
+            "SrcL 提供原子地址，接受全部 Reg5 源选择子。",
+            "SrcR 提供操作数，其取反作为清除掩码；被选中的 T 或 U 项必须有效，读取时不会被消耗。",
+            "RegDst 接收旧双字；编码 0 与编码 24..29 丢弃它，编码 30 压入 U，编码 31 压入 T。",
+            "aq 与 rl 为原子事件选择宽松、获取、释放或获取-释放排序。",
+            "far 作为路由提示被译码进地址路径。"
+          ]
+        },
+        "mechanism": {
+          "heading": "取反掩码如何就地生效",
+          "statements": [
+            "该形式绑定语义处理器 ScalarHandler_AtomicReadModifyWrite、访问宽度 8 和原子操作 Atomic_CLR。读取预检与写入预检都在触碰任何字节之前完成；随后才加载旧双字、与操作数取反后按位与、写回同一位置，并记录一个 write_performed 为 true 的原子事件。",
+            "按位清除覆盖全部 64 位。操作数某位为 1 时结果的对应位被清为 0，因此存储值为 old & ~SrcR：存放 0xf0f0f0f0f0f0f0f0 的位置与 SrcR = 0x0ff00ff00ff00ff0 运算后存放 0xf000f000f000f000。",
+            "按位清除之前不发生字截断、符号扩展或掩码处理，而 0xffffffffffffffff 这类操作数会清除全部存储位。",
+            "即使操作数没有改变双字，它仍会写入同样的 8 字节、仍会记录 write_performed 为 true 的事件，并且仍会使与写入范围重叠的保留失效。"
+          ]
+        },
+        "purpose": {
+          "heading": "LD.CLR 的作用",
+          "statements": [
+            "LD.CLR 把某个内存地址上的 8 字节双字替换为该双字与一个 64 位操作数的按位清除，并发布被替换的双字。地址读自 SrcL，操作数读自 SrcR，被替换的值通过 RegDst 发布。它是独立的编码形式，成功执行后让 TPC 前进 4 字节。"
+          ]
+        }
+      },
+      "source_commit": "a89a53d48f5708328be609fe2e6296ac8bdb4bc2",
+      "source_path": "asl/scalar/amo/LD.CLR.asl"
+    },
     "ld_or_32_456d270cfc7d": {
       "mnemonic": "LD.OR",
       "reader_path": "docs/site/i18n/zh-CN/docusaurus-plugin-content-docs-reference/current/scalar/amo/LD.OR.md",
@@ -25640,6 +25696,52 @@
       },
       "source_commit": "a89a53d48f5708328be609fe2e6296ac8bdb4bc2",
       "source_path": "asl/scalar/amo/LW.AND.asl"
+    },
+    "lw_clr_32_f8dd9866b069": {
+      "mnemonic": "LW.CLR",
+      "reader_path": "docs/site/i18n/zh-CN/docusaurus-plugin-content-docs-reference/current/scalar/amo/LW.CLR.md",
+      "roles": {
+        "constraints": {
+          "heading": "合法性与精确故障",
+          "statements": [
+            "有效地址必须按 4 字节对齐。ProbeDataAccess 在查询地址翻译之前先按访问宽度比较地址，因此对齐错误先于翻译或权限故障被报告，且失败的预检报告原始架构地址。 任何故障下该指令都不发布目的值，也不加载、不存储、不记录内存事件、不更新保留、不推进 TPC。还存在另一种结果：两次预检都通过但解析到不同的翻译地址，此时辅助函数以原始地址置 Fault_DataPage，且不改动内存。 当没有任何形式能解码该 32 位模式时（本形式在掩码 0xf000707f 下匹配 0x1000200b），以及当某个具名源选择了当前无效的临时队列项时，都会在任何效果之前触发 Fault_IllegalInstruction。SrcL 的编码零读取架构零寄存器作为地址，SrcR 的编码零提供数值零作为操作数。"
+          ]
+        },
+        "effects": {
+          "heading": "效果、发布与排序",
+          "statements": [
+            "成功执行时读出旧值、计算按位清除、把结果写回、记录一个原子内存事件，并在原子提交之后经 RegDst 发布符号扩展后的旧值。辅助函数原样返回旧值，符号扩展由调用方施加。 完成的写入会使与写入范围重叠的本地保留失效，而不会影响不重叠的保留；该判定发生在 StoreTranslated 内部，并以 64 字节保留粒度为依据。成功执行随后使 TPC 前进 4 字节。 存储写入原始 32 位结果，而发布值被符号扩展到 PTO_XLEN，因此需要未改动的 32 位模式的程序必须读取发布值的低半部分。"
+          ]
+        },
+        "example": {
+          "heading": "非规范示例",
+          "statements": [
+            "本示例说明当前的 ASL 归属，不替代规范操作。 八种可接受写法由可选的 .aq、.rl 与 .f 后缀组合而成；目的也可写作 ->t 或 ->u。",
+            "lw.and [SrcL], SrcR, ->Rd\nlw.and.aq [SrcL], SrcR, ->Rd\nlw.and.rl [SrcL], SrcR, ->Rd\nlw.and.f [SrcL], SrcR, ->Rd\nlw.and.aqrl [SrcL], SrcR, ->Rd\nlw.and.aqf [SrcL], SrcR, ->Rd\nlw.and.rlf [SrcL], SrcR, ->Rd\nlw.and.aqrlf [SrcL], SrcR, ->Rd",
+            "对齐地址处的双字为 0x00000000ffff0000；SrcR 命名的寄存器中存放 0x00000000ff00ff00。 写回的 4 字节值为 0x0000000000ff0000。 经 RegDst 发布的值为 0xffff0000，符号扩展为 0xffffffffffff0000。"
+          ]
+        },
+        "inputs-outputs": {
+          "heading": "输入与结果",
+          "statements": [
+            "SrcL 是提供原子地址的 Reg5 源。SrcR 提供原子操作数，旧值从该地址读出，写入的值来自该地址原有的值，按位清除。RegDst 是接收内存旧值的 Reg5 目的。 aq 是获取位，rl 是释放位：二者共同为原子事件选择宽松、获取、释放或获取-释放排序。far 只是路由提示：AtomicAddress 原样返回其 address 参数，所以 far 不改变架构地址、排序或结果。 全部 32 个 Reg5 目的编码都已分配且都合法：0 与 24..29 丢弃发布值，30 压入 U 队列，31 压入 T 队列，1..23 写入具名绝对 GPR。源编码 0..23 命名 GPR，24..27 命名 T#1..T#4，28..31 命名 U#1..U#4。"
+          ]
+        },
+        "mechanism": {
+          "heading": "原子机制",
+          "statements": [
+            "指令契约以宽度 4 选择 ScalarHandler_AtomicReadModifyWrite，并把该操作映射到 Atomic_CLR。标量分派调用 AtomicReadModifyWrite：对同一地址做两次预检，然后读取、合并、写回，并返回内存旧值。 Atomic_CLR 返回 old_value AND NOT(operand)。 这里分派把 write_result 设为 TRUE，因此辅助函数的返回值经 NormalizeAtomicReturn 写入 RegDst。在大小为 4 时，该辅助函数把低 32 位符号扩展到 PTO_XLEN。 RegDst 可以与 SrcL 相同，因此旧值可能覆盖提供地址的寄存器，但地址与操作数已被捕获，原子提交不受影响。"
+          ]
+        },
+        "purpose": {
+          "heading": "LW.CLR 的作用",
+          "statements": [
+            "LW.CLR 原子地更新一个对齐的 4 字节内存值，并同时发布被替换的值。该形式记录的摘要为：LW.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value. LW 前缀标明宽度：每次操作 4 字节内存。旧值经 RegDst 命名的 Reg5 目的发布，该目的可以是 GPR 或临时队列。"
+          ]
+        }
+      },
+      "source_commit": "a89a53d48f5708328be609fe2e6296ac8bdb4bc2",
+      "source_path": "asl/scalar/amo/LW.CLR.asl"
     },
     "lw_or_32_d6d2f87706fd": {
       "mnemonic": "LW.OR",
@@ -28313,6 +28415,52 @@
       },
       "source_commit": "a89a53d48f5708328be609fe2e6296ac8bdb4bc2",
       "source_path": "asl/scalar/amo/SD.AND.asl"
+    },
+    "sd_clr_32_71963e1769c2": {
+      "mnemonic": "SD.CLR",
+      "reader_path": "docs/site/i18n/zh-CN/docusaurus-plugin-content-docs-reference/current/scalar/amo/SD.CLR.md",
+      "roles": {
+        "constraints": {
+          "heading": "合法性与精确故障",
+          "statements": [
+            "有效地址必须按 8 字节对齐。ProbeDataAccess 在查询地址翻译之前先按访问宽度比较地址，因此对齐错误先于翻译或权限故障被报告，且失败的预检报告原始架构地址。 任一预检失败时什么都不会发生：不加载、不存储、不记录内存事件、不更新保留、不发布结果、不推进 TPC。还存在另一种结果：两次预检都通过但解析到不同的翻译地址，此时辅助函数以原始地址置 Fault_DataPage，且不改动内存。 当没有任何形式能解码该 32 位模式时（本形式在掩码 0xf4007fff 下匹配 0x1000500b），以及当某个具名源选择了当前无效的临时队列项时，都会在任何效果之前触发 Fault_IllegalInstruction。SrcL 的编码零读取架构零寄存器作为地址，SrcR 的编码零提供数值零作为操作数。"
+          ]
+        },
+        "effects": {
+          "heading": "效果与排序",
+          "statements": [
+            "成功执行时先读出旧值，计算按位清除，再把结果写回同一翻译地址，并以所选排序记录一个原子内存事件。SD 不记录数值状态。 完成的写入会使与写入范围重叠的本地保留失效，而不会影响不重叠的保留；该判定发生在 StoreTranslated 内部，并以 64 字节保留粒度为依据。成功执行随后使 TPC 前进 4 字节。 只由 SD 形式构成的序列无法通过寄存器观察内存先前的内容。"
+          ]
+        },
+        "example": {
+          "heading": "非规范示例",
+          "statements": [
+            "本示例说明当前的 ASL 归属，不替代规范操作。 该操作接受的四种写法如下；.rl、.f 与 .rlf 只选择排序或路由。",
+            "sd.and [SrcL], SrcR\nsd.and.rl [SrcL], SrcR\nsd.and.f [SrcL], SrcR\nsd.and.rlf [SrcL], SrcR",
+            "内存中存放 0xff00ff00ff00ff00，SrcR 命名的寄存器中存放 0x0f0f0f0f0f0f0f0f。 按位清除的结果为 0xf000f000f000f000，该值被写回。"
+          ]
+        },
+        "inputs-outputs": {
+          "heading": "输入与结果",
+          "statements": [
+            "SrcL 提供原子地址。SrcR 提供原子操作数，写入的值来自该地址原有的值，按位清除。 rl 是释放位：rl=0 以宽松排序记录原子事件，rl=1 以释放排序记录。该形式没有获取位，因此不能记录获取或获取-释放排序。far 只是路由提示：AtomicAddress 原样返回其 address 参数，既不改变地址，也不改变排序或结果。 全部 32 个 Reg5 源编码都已分配：0..23 命名 GPR，24..27 命名 T#1..T#4，28..31 命名 U#1..U#4。该形式没有目的字段，因此旧值既不到达 GPR，也不到达队列。"
+          ]
+        },
+        "mechanism": {
+          "heading": "原子机制",
+          "statements": [
+            "指令契约以宽度 8 选择 ScalarHandler_AtomicReadModifyWrite，并把该操作映射到 Atomic_CLR。标量分派调用 AtomicReadModifyWrite：对同一地址做两次预检，然后读取、合并、写回；其返回值被丢弃。 Atomic_CLR 返回 old_value AND NOT(operand)。 该辅助函数会返回内存旧值，但标量分派传入的 write_result 为 FALSE，且元数据辅助函数 SDCLRPublishesOldValue 同样返回 FALSE，因此不会发布任何值。"
+          ]
+        },
+        "purpose": {
+          "heading": "SD.CLR 的作用",
+          "statements": [
+            "SD.CLR 原子地更新一个对齐的 8 字节内存值并写回结果。它不发布旧值，也不写任何寄存器或临时队列。前缀标明宽度：每次操作 8 字节内存。替换一个值必须先读出它，而该读取发生在同一次原子访问中。"
+          ]
+        }
+      },
+      "source_commit": "a89a53d48f5708328be609fe2e6296ac8bdb4bc2",
+      "source_path": "asl/scalar/amo/SD.CLR.asl"
     },
     "sd_or_32_2a65eedfae0f": {
       "mnemonic": "SD.OR",
@@ -31449,6 +31597,52 @@
       },
       "source_commit": "a89a53d48f5708328be609fe2e6296ac8bdb4bc2",
       "source_path": "asl/scalar/amo/SW.AND.asl"
+    },
+    "sw_clr_32_7ef0872d5502": {
+      "mnemonic": "SW.CLR",
+      "reader_path": "docs/site/i18n/zh-CN/docusaurus-plugin-content-docs-reference/current/scalar/amo/SW.CLR.md",
+      "roles": {
+        "constraints": {
+          "heading": "合法性与精确故障",
+          "statements": [
+            "有效地址必须按 4 字节对齐。ProbeDataAccess 在查询地址翻译之前先按访问宽度比较地址，因此对齐错误先于翻译或权限故障被报告，且失败的预检报告原始架构地址。 任一预检失败时什么都不会发生：不加载、不存储、不记录内存事件、不更新保留、不发布结果、不推进 TPC。还存在另一种结果：两次预检都通过但解析到不同的翻译地址，此时辅助函数以原始地址置 Fault_DataPage，且不改动内存。 当没有任何形式能解码该 32 位模式时（本形式在掩码 0xf4007fff 下匹配 0x1000300b），以及当某个具名源选择了当前无效的临时队列项时，都会在任何效果之前触发 Fault_IllegalInstruction。SrcL 的编码零读取架构零寄存器作为地址，SrcR 的编码零提供数值零作为操作数。"
+          ]
+        },
+        "effects": {
+          "heading": "效果与排序",
+          "statements": [
+            "成功执行时先读出旧值，计算按位清除，再把结果写回同一翻译地址，并以所选排序记录一个原子内存事件。SW 不记录数值状态。 完成的写入会使与写入范围重叠的本地保留失效，而不会影响不重叠的保留；该判定发生在 StoreTranslated 内部，并以 64 字节保留粒度为依据。成功执行随后使 TPC 前进 4 字节。"
+          ]
+        },
+        "example": {
+          "heading": "非规范示例",
+          "statements": [
+            "本示例说明当前的 ASL 归属，不替代规范操作。 该操作接受的四种写法如下；.rl、.f 与 .rlf 只选择排序或路由。",
+            "sw.and [SrcL], SrcR\nsw.and.rl [SrcL], SrcR\nsw.and.f [SrcL], SrcR\nsw.and.rlf [SrcL], SrcR",
+            "对齐地址处的 4 字节值为 0xff00ff00，SrcR 命名的寄存器中存放 0x0f0f0f0f。 按位清除的结果为 0xf000f000，该值被写回。"
+          ]
+        },
+        "inputs-outputs": {
+          "heading": "输入与结果",
+          "statements": [
+            "SrcL 提供原子地址。SrcR 提供原子操作数，写入的值来自该地址原有的值，按位清除。 rl 是释放位：rl=0 以宽松排序记录原子事件，rl=1 以释放排序记录。该形式没有获取位，因此不能记录获取或获取-释放排序。far 只是路由提示：AtomicAddress 原样返回其 address 参数，既不改变地址，也不改变排序或结果。 全部 32 个 Reg5 源编码都已分配：0..23 命名 GPR，24..27 命名 T#1..T#4，28..31 命名 U#1..U#4。该形式没有目的字段，因此旧值既不到达 GPR，也不到达队列。"
+          ]
+        },
+        "mechanism": {
+          "heading": "原子机制",
+          "statements": [
+            "指令契约以宽度 4 选择 ScalarHandler_AtomicReadModifyWrite，并把该操作映射到 Atomic_CLR。标量分派调用 AtomicReadModifyWrite：对同一地址做两次预检，然后读取、合并、写回；其返回值被丢弃。 Atomic_CLR 返回 old_value AND NOT(operand)。 该辅助函数会返回内存旧值，但分派传入的 write_result 为 FALSE，且该形式没有目的字段，因此不会发布任何值。 第 32 位及更高位不会进入内存，写回的 4 字节值是结果的低 32 位。"
+          ]
+        },
+        "purpose": {
+          "heading": "SW.CLR 的作用",
+          "statements": [
+            "SW.CLR 原子地更新一个对齐的 4 字节内存值并写回结果。它不发布旧值，也不写任何寄存器或临时队列。前缀标明宽度：每次操作 4 字节内存；写操作需要它替换掉的值，而该读取发生在同一次原子访问中。"
+          ]
+        }
+      },
+      "source_commit": "a89a53d48f5708328be609fe2e6296ac8bdb4bc2",
+      "source_path": "asl/scalar/amo/SW.CLR.asl"
     },
     "sw_or_32_354579538c4e": {
       "mnemonic": "SW.OR",
