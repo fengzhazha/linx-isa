@@ -60,7 +60,7 @@
     },
     "catalog": {
       "path": "isa/v0.59.2/linxisa-v0.59.2.json",
-      "sha256": "1a5a03168a7c9af5b6d47aed20eff65acab902973c3477e1268618881a16ac82"
+      "sha256": "7c451f25e6f18b2568b64241c35091a5b148b2b5576ff55c65aef621841d56d5"
     },
     "pto_lock": {
       "path": "isa/v0.59/pto-spec.lock.json",
@@ -78,7 +78,7 @@
   },
   "catalog": {
     "path": "isa/v0.59.2/linxisa-v0.59.2.json",
-    "sha256": "1a5a03168a7c9af5b6d47aed20eff65acab902973c3477e1268618881a16ac82",
+    "sha256": "7c451f25e6f18b2568b64241c35091a5b148b2b5576ff55c65aef621841d56d5",
     "schema": "linxisa.catalog.v0",
     "status": "published-specification-catalog"
   },

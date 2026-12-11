@@ -7,6 +7,7 @@ import argparse
 import copy
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +30,27 @@ OBSOLETE_BLOCKS = {
     "B.TEXT",
 }
 ENCODING_ONLY = {"DMA.FREE.L", "DMA.FREE.S", "MCOPY.DL", "MCOPY.DS"}
+
+SCALAR_AMO_AND = {"LD.AND", "LW.AND", "SD.AND", "SW.AND"}
+
+
+def _redefine_scalar_amo_clear(item: dict[str, Any]) -> bool:
+    """Rename the scalar AMO AND families to CLR and invert the operand."""
+    mnemonic = str(item["mnemonic"])
+    if mnemonic not in SCALAR_AMO_AND:
+        return False
+    clear = mnemonic[: -len(".AND")] + ".CLR"
+    item["mnemonic"] = clear
+    item["asm"] = re.sub(r"\.and\b", ".clr", str(item["asm"]))
+    for key in ("id", "pto_source_form_id", "pto_base_form_id"):
+        value = item.get(key)
+        if isinstance(value, str):
+            item[key] = value.replace("_and_", "_clr_")
+    note = str(item.get("note", "")).replace(mnemonic, clear)
+    note = note.replace("bitwise AND with SrcR", "bitwise clear of SrcR")
+    note = note.replace("bitwise AND", "bitwise clear")
+    item["note"] = note
+    return True
 
 
 def load(path: Path) -> dict[str, Any]:
@@ -124,6 +146,12 @@ def build() -> dict[str, Any]:
     ):
         raise ValueError("193 obsolete forms are not covered by ten PTO reservations")
 
+    renamed = 0
+    for item in document["instructions"]:
+        renamed += _redefine_scalar_amo_clear(item)
+    if renamed != 16:
+        raise ValueError(f"expected 16 scalar AMO AND forms, found {renamed}")
+
     document["version"] = "0.59.2"
     document["release_status"] = {
         **document["release_status"],
@@ -134,6 +162,11 @@ def build() -> dict[str, Any]:
         "linx_only_status_counts": counts,
         "obsolete_encoding_reservations": sorted(obsolete_reservations),
         "decision": "docs/architecture/linx-two-level-block-obsolescence.md",
+        "scalar_amo_and_to_clr": {
+            "since": "0.59.2",
+            "forms": sorted(SCALAR_AMO_AND),
+            "operation": "old_value AND NOT(operand)",
+        },
     }
     return document
 

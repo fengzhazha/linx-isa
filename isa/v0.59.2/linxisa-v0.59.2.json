@@ -80,7 +80,17 @@
       "C.BSTART.VSEQ",
       "V.*"
     ],
-    "decision": "docs/architecture/linx-two-level-block-obsolescence.md"
+    "decision": "docs/architecture/linx-two-level-block-obsolescence.md",
+    "scalar_amo_and_to_clr": {
+      "since": "0.59.2",
+      "forms": [
+        "LD.AND",
+        "LW.AND",
+        "SD.AND",
+        "SW.AND"
+      ],
+      "operation": "old_value AND NOT(operand)"
+    }
   },
   "instruction_count": 1499,
   "instructions": [
@@ -182413,7 +182423,7 @@
       "decoder_dispatch": "scoped-sail-dispatch"
     },
     {
-      "asm": "ld.and<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "ld.clr<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "encoding": {
         "length_bits": 32,
         "parts": [
@@ -182514,10 +182524,10 @@
       },
       "encoding_kind": "L32",
       "group": "AMO",
-      "id": "ld_and_32_b4663f71a495",
+      "id": "ld_clr_32_b4663f71a495",
       "length_bits": 32,
-      "mnemonic": "LD.AND",
-      "note": "LD.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "mnemonic": "LD.CLR",
+      "note": "LD.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "parts": [
         {
           "segments": [
@@ -182592,7 +182602,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "ld_and_32_2a46b3003480",
+      "pto_source_form_id": "ld_clr_32_2a46b3003480",
       "source": {
         "file": "opcodes/lx_32.opc",
         "line": 133
@@ -182607,7 +182617,7 @@
       "uop_group": "AMO"
     },
     {
-      "asm": "ld.and<.{aq,.inter rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "ld.clr<.{aq,.inter rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "encoding": {
         "length_bits": 64,
         "parts": [
@@ -182759,10 +182769,10 @@
       },
       "encoding_kind": "SCOPED64",
       "group": "AMO",
-      "id": "pto_scoped_ld_and_32_2a46b3003480_scoped_inter",
+      "id": "pto_scoped_ld_clr_32_2a46b3003480_scoped_inter",
       "length_bits": 64,
-      "mnemonic": "LD.AND",
-      "note": "LD.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "mnemonic": "LD.CLR",
+      "note": "LD.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "parts": [
         {
           "segments": [
@@ -182880,7 +182890,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "ld_and_32_2a46b3003480_scoped_inter",
+      "pto_source_form_id": "ld_clr_32_2a46b3003480_scoped_inter",
       "source": {
         "file": "state/pto_scalar_forms.json",
         "form_id": "ld_and_32_2a46b3003480_scoped_inter"
@@ -182893,14 +182903,14 @@
         "uop_kind": "AMO"
       },
       "uop_group": "AMO",
-      "pto_base_form_id": "ld_and_32_2a46b3003480",
+      "pto_base_form_id": "ld_clr_32_2a46b3003480",
       "pto_scope": "InterCore",
       "pto_scope_code": 2,
       "implementation_status": "published-architecture-form",
       "decoder_dispatch": "scoped-sail-dispatch"
     },
     {
-      "asm": "ld.and<.{aq,.intra rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "ld.clr<.{aq,.intra rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "encoding": {
         "length_bits": 64,
         "parts": [
@@ -183052,10 +183062,10 @@
       },
       "encoding_kind": "SCOPED64",
       "group": "AMO",
-      "id": "pto_scoped_ld_and_32_2a46b3003480_scoped_intra",
+      "id": "pto_scoped_ld_clr_32_2a46b3003480_scoped_intra",
       "length_bits": 64,
-      "mnemonic": "LD.AND",
-      "note": "LD.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "mnemonic": "LD.CLR",
+      "note": "LD.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "parts": [
         {
           "segments": [
@@ -183173,7 +183183,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "ld_and_32_2a46b3003480_scoped_intra",
+      "pto_source_form_id": "ld_clr_32_2a46b3003480_scoped_intra",
       "source": {
         "file": "state/pto_scalar_forms.json",
         "form_id": "ld_and_32_2a46b3003480_scoped_intra"
@@ -183186,14 +183196,14 @@
         "uop_kind": "AMO"
       },
       "uop_group": "AMO",
-      "pto_base_form_id": "ld_and_32_2a46b3003480",
+      "pto_base_form_id": "ld_clr_32_2a46b3003480",
       "pto_scope": "IntraCore",
       "pto_scope_code": 1,
       "implementation_status": "published-architecture-form",
       "decoder_dispatch": "scoped-sail-dispatch"
     },
     {
-      "asm": "ld.and<.{aq,.private rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "ld.clr<.{aq,.private rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "encoding": {
         "length_bits": 64,
         "parts": [
@@ -183345,10 +183355,10 @@
       },
       "encoding_kind": "SCOPED64",
       "group": "AMO",
-      "id": "pto_scoped_ld_and_32_2a46b3003480_scoped_private",
+      "id": "pto_scoped_ld_clr_32_2a46b3003480_scoped_private",
       "length_bits": 64,
-      "mnemonic": "LD.AND",
-      "note": "LD.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "mnemonic": "LD.CLR",
+      "note": "LD.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "parts": [
         {
           "segments": [
@@ -183466,7 +183476,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "ld_and_32_2a46b3003480_scoped_private",
+      "pto_source_form_id": "ld_clr_32_2a46b3003480_scoped_private",
       "source": {
         "file": "state/pto_scalar_forms.json",
         "form_id": "ld_and_32_2a46b3003480_scoped_private"
@@ -183479,7 +183489,7 @@
         "uop_kind": "AMO"
       },
       "uop_group": "AMO",
-      "pto_base_form_id": "ld_and_32_2a46b3003480",
+      "pto_base_form_id": "ld_clr_32_2a46b3003480",
       "pto_scope": "Private",
       "pto_scope_code": 0,
       "implementation_status": "published-architecture-form",
@@ -205532,7 +205542,7 @@
       "decoder_dispatch": "scoped-sail-dispatch"
     },
     {
-      "asm": "lw.and<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "lw.clr<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "encoding": {
         "length_bits": 32,
         "parts": [
@@ -205633,10 +205643,10 @@
       },
       "encoding_kind": "L32",
       "group": "AMO",
-      "id": "lw_and_32_8a3d7a493503",
+      "id": "lw_clr_32_8a3d7a493503",
       "length_bits": 32,
-      "mnemonic": "LW.AND",
-      "note": "LW.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "mnemonic": "LW.CLR",
+      "note": "LW.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "parts": [
         {
           "segments": [
@@ -205711,7 +205721,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "lw_and_32_f8dd9866b069",
+      "pto_source_form_id": "lw_clr_32_f8dd9866b069",
       "source": {
         "file": "opcodes/lx_32.opc",
         "line": 159
@@ -205726,7 +205736,7 @@
       "uop_group": "AMO"
     },
     {
-      "asm": "lw.and<.{aq,.inter rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "lw.clr<.{aq,.inter rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "encoding": {
         "length_bits": 64,
         "parts": [
@@ -205878,10 +205888,10 @@
       },
       "encoding_kind": "SCOPED64",
       "group": "AMO",
-      "id": "pto_scoped_lw_and_32_f8dd9866b069_scoped_inter",
+      "id": "pto_scoped_lw_clr_32_f8dd9866b069_scoped_inter",
       "length_bits": 64,
-      "mnemonic": "LW.AND",
-      "note": "LW.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "mnemonic": "LW.CLR",
+      "note": "LW.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "parts": [
         {
           "segments": [
@@ -205999,7 +206009,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "lw_and_32_f8dd9866b069_scoped_inter",
+      "pto_source_form_id": "lw_clr_32_f8dd9866b069_scoped_inter",
       "source": {
         "file": "state/pto_scalar_forms.json",
         "form_id": "lw_and_32_f8dd9866b069_scoped_inter"
@@ -206012,14 +206022,14 @@
         "uop_kind": "AMO"
       },
       "uop_group": "AMO",
-      "pto_base_form_id": "lw_and_32_f8dd9866b069",
+      "pto_base_form_id": "lw_clr_32_f8dd9866b069",
       "pto_scope": "InterCore",
       "pto_scope_code": 2,
       "implementation_status": "published-architecture-form",
       "decoder_dispatch": "scoped-sail-dispatch"
     },
     {
-      "asm": "lw.and<.{aq,.intra rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "lw.clr<.{aq,.intra rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "encoding": {
         "length_bits": 64,
         "parts": [
@@ -206171,10 +206181,10 @@
       },
       "encoding_kind": "SCOPED64",
       "group": "AMO",
-      "id": "pto_scoped_lw_and_32_f8dd9866b069_scoped_intra",
+      "id": "pto_scoped_lw_clr_32_f8dd9866b069_scoped_intra",
       "length_bits": 64,
-      "mnemonic": "LW.AND",
-      "note": "LW.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "mnemonic": "LW.CLR",
+      "note": "LW.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "parts": [
         {
           "segments": [
@@ -206292,7 +206302,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "lw_and_32_f8dd9866b069_scoped_intra",
+      "pto_source_form_id": "lw_clr_32_f8dd9866b069_scoped_intra",
       "source": {
         "file": "state/pto_scalar_forms.json",
         "form_id": "lw_and_32_f8dd9866b069_scoped_intra"
@@ -206305,14 +206315,14 @@
         "uop_kind": "AMO"
       },
       "uop_group": "AMO",
-      "pto_base_form_id": "lw_and_32_f8dd9866b069",
+      "pto_base_form_id": "lw_clr_32_f8dd9866b069",
       "pto_scope": "IntraCore",
       "pto_scope_code": 1,
       "implementation_status": "published-architecture-form",
       "decoder_dispatch": "scoped-sail-dispatch"
     },
     {
-      "asm": "lw.and<.{aq,.private rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "lw.clr<.{aq,.private rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "encoding": {
         "length_bits": 64,
         "parts": [
@@ -206464,10 +206474,10 @@
       },
       "encoding_kind": "SCOPED64",
       "group": "AMO",
-      "id": "pto_scoped_lw_and_32_f8dd9866b069_scoped_private",
+      "id": "pto_scoped_lw_clr_32_f8dd9866b069_scoped_private",
       "length_bits": 64,
-      "mnemonic": "LW.AND",
-      "note": "LW.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "mnemonic": "LW.CLR",
+      "note": "LW.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "parts": [
         {
           "segments": [
@@ -206585,7 +206595,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "lw_and_32_f8dd9866b069_scoped_private",
+      "pto_source_form_id": "lw_clr_32_f8dd9866b069_scoped_private",
       "source": {
         "file": "state/pto_scalar_forms.json",
         "form_id": "lw_and_32_f8dd9866b069_scoped_private"
@@ -206598,7 +206608,7 @@
         "uop_kind": "AMO"
       },
       "uop_group": "AMO",
-      "pto_base_form_id": "lw_and_32_f8dd9866b069",
+      "pto_base_form_id": "lw_clr_32_f8dd9866b069",
       "pto_scope": "Private",
       "pto_scope_code": 0,
       "implementation_status": "published-architecture-form",
@@ -233105,7 +233115,7 @@
       "decoder_dispatch": "scoped-sail-dispatch"
     },
     {
-      "asm": "sd.and<.{rl}> [SrcL], SrcR",
+      "asm": "sd.clr<.{rl}> [SrcL], SrcR",
       "encoding": {
         "length_bits": 32,
         "parts": [
@@ -233164,10 +233174,10 @@
       },
       "encoding_kind": "L32",
       "group": "AMO",
-      "id": "sd_and_32_0681a53a92f6",
+      "id": "sd_clr_32_0681a53a92f6",
       "length_bits": 32,
-      "mnemonic": "SD.AND",
-      "note": "SD.AND atomically replaces the aligned 64-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "mnemonic": "SD.CLR",
+      "note": "SD.CLR atomically replaces the aligned 64-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "parts": [
         {
           "segments": [
@@ -233214,7 +233224,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "sd_and_32_71963e1769c2",
+      "pto_source_form_id": "sd_clr_32_71963e1769c2",
       "source": {
         "file": "opcodes/lx_32.opc",
         "line": 204
@@ -233229,7 +233239,7 @@
       "uop_group": "AMO"
     },
     {
-      "asm": "sd.and<.{rl}>.inter [SrcL], SrcR",
+      "asm": "sd.clr<.{rl}>.inter [SrcL], SrcR",
       "encoding": {
         "length_bits": 64,
         "parts": [
@@ -233339,10 +233349,10 @@
       },
       "encoding_kind": "SCOPED64",
       "group": "AMO",
-      "id": "pto_scoped_sd_and_32_71963e1769c2_scoped_inter",
+      "id": "pto_scoped_sd_clr_32_71963e1769c2_scoped_inter",
       "length_bits": 64,
-      "mnemonic": "SD.AND",
-      "note": "SD.AND atomically replaces the aligned 64-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "mnemonic": "SD.CLR",
+      "note": "SD.CLR atomically replaces the aligned 64-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "parts": [
         {
           "segments": [
@@ -233422,7 +233432,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "sd_and_32_71963e1769c2_scoped_inter",
+      "pto_source_form_id": "sd_clr_32_71963e1769c2_scoped_inter",
       "source": {
         "file": "state/pto_scalar_forms.json",
         "form_id": "sd_and_32_71963e1769c2_scoped_inter"
@@ -233435,14 +233445,14 @@
         "uop_kind": "AMO"
       },
       "uop_group": "AMO",
-      "pto_base_form_id": "sd_and_32_71963e1769c2",
+      "pto_base_form_id": "sd_clr_32_71963e1769c2",
       "pto_scope": "InterCore",
       "pto_scope_code": 2,
       "implementation_status": "published-architecture-form",
       "decoder_dispatch": "scoped-sail-dispatch"
     },
     {
-      "asm": "sd.and<.{rl}>.intra [SrcL], SrcR",
+      "asm": "sd.clr<.{rl}>.intra [SrcL], SrcR",
       "encoding": {
         "length_bits": 64,
         "parts": [
@@ -233552,10 +233562,10 @@
       },
       "encoding_kind": "SCOPED64",
       "group": "AMO",
-      "id": "pto_scoped_sd_and_32_71963e1769c2_scoped_intra",
+      "id": "pto_scoped_sd_clr_32_71963e1769c2_scoped_intra",
       "length_bits": 64,
-      "mnemonic": "SD.AND",
-      "note": "SD.AND atomically replaces the aligned 64-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "mnemonic": "SD.CLR",
+      "note": "SD.CLR atomically replaces the aligned 64-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "parts": [
         {
           "segments": [
@@ -233635,7 +233645,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "sd_and_32_71963e1769c2_scoped_intra",
+      "pto_source_form_id": "sd_clr_32_71963e1769c2_scoped_intra",
       "source": {
         "file": "state/pto_scalar_forms.json",
         "form_id": "sd_and_32_71963e1769c2_scoped_intra"
@@ -233648,14 +233658,14 @@
         "uop_kind": "AMO"
       },
       "uop_group": "AMO",
-      "pto_base_form_id": "sd_and_32_71963e1769c2",
+      "pto_base_form_id": "sd_clr_32_71963e1769c2",
       "pto_scope": "IntraCore",
       "pto_scope_code": 1,
       "implementation_status": "published-architecture-form",
       "decoder_dispatch": "scoped-sail-dispatch"
     },
     {
-      "asm": "sd.and<.{rl}>.private [SrcL], SrcR",
+      "asm": "sd.clr<.{rl}>.private [SrcL], SrcR",
       "encoding": {
         "length_bits": 64,
         "parts": [
@@ -233765,10 +233775,10 @@
       },
       "encoding_kind": "SCOPED64",
       "group": "AMO",
-      "id": "pto_scoped_sd_and_32_71963e1769c2_scoped_private",
+      "id": "pto_scoped_sd_clr_32_71963e1769c2_scoped_private",
       "length_bits": 64,
-      "mnemonic": "SD.AND",
-      "note": "SD.AND atomically replaces the aligned 64-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "mnemonic": "SD.CLR",
+      "note": "SD.CLR atomically replaces the aligned 64-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "parts": [
         {
           "segments": [
@@ -233848,7 +233858,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "sd_and_32_71963e1769c2_scoped_private",
+      "pto_source_form_id": "sd_clr_32_71963e1769c2_scoped_private",
       "source": {
         "file": "state/pto_scalar_forms.json",
         "form_id": "sd_and_32_71963e1769c2_scoped_private"
@@ -233861,7 +233871,7 @@
         "uop_kind": "AMO"
       },
       "uop_group": "AMO",
-      "pto_base_form_id": "sd_and_32_71963e1769c2",
+      "pto_base_form_id": "sd_clr_32_71963e1769c2",
       "pto_scope": "Private",
       "pto_scope_code": 0,
       "implementation_status": "published-architecture-form",
@@ -255028,7 +255038,7 @@
       "decoder_dispatch": "scoped-sail-dispatch"
     },
     {
-      "asm": "sw.and<.{rl}> [SrcL], SrcR",
+      "asm": "sw.clr<.{rl}> [SrcL], SrcR",
       "encoding": {
         "length_bits": 32,
         "parts": [
@@ -255087,10 +255097,10 @@
       },
       "encoding_kind": "L32",
       "group": "AMO",
-      "id": "sw_and_32_e62af5cd7088",
+      "id": "sw_clr_32_e62af5cd7088",
       "length_bits": 32,
-      "mnemonic": "SW.AND",
-      "note": "SW.AND atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "mnemonic": "SW.CLR",
+      "note": "SW.CLR atomically replaces the aligned 32-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "parts": [
         {
           "segments": [
@@ -255137,7 +255147,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "sw_and_32_7ef0872d5502",
+      "pto_source_form_id": "sw_clr_32_7ef0872d5502",
       "source": {
         "file": "opcodes/lx_32.opc",
         "line": 259
@@ -255152,7 +255162,7 @@
       "uop_group": "AMO"
     },
     {
-      "asm": "sw.and<.{rl}>.inter [SrcL], SrcR",
+      "asm": "sw.clr<.{rl}>.inter [SrcL], SrcR",
       "encoding": {
         "length_bits": 64,
         "parts": [
@@ -255262,10 +255272,10 @@
       },
       "encoding_kind": "SCOPED64",
       "group": "AMO",
-      "id": "pto_scoped_sw_and_32_7ef0872d5502_scoped_inter",
+      "id": "pto_scoped_sw_clr_32_7ef0872d5502_scoped_inter",
       "length_bits": 64,
-      "mnemonic": "SW.AND",
-      "note": "SW.AND atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "mnemonic": "SW.CLR",
+      "note": "SW.CLR atomically replaces the aligned 32-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "parts": [
         {
           "segments": [
@@ -255345,7 +255355,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "sw_and_32_7ef0872d5502_scoped_inter",
+      "pto_source_form_id": "sw_clr_32_7ef0872d5502_scoped_inter",
       "source": {
         "file": "state/pto_scalar_forms.json",
         "form_id": "sw_and_32_7ef0872d5502_scoped_inter"
@@ -255358,14 +255368,14 @@
         "uop_kind": "AMO"
       },
       "uop_group": "AMO",
-      "pto_base_form_id": "sw_and_32_7ef0872d5502",
+      "pto_base_form_id": "sw_clr_32_7ef0872d5502",
       "pto_scope": "InterCore",
       "pto_scope_code": 2,
       "implementation_status": "published-architecture-form",
       "decoder_dispatch": "scoped-sail-dispatch"
     },
     {
-      "asm": "sw.and<.{rl}>.intra [SrcL], SrcR",
+      "asm": "sw.clr<.{rl}>.intra [SrcL], SrcR",
       "encoding": {
         "length_bits": 64,
         "parts": [
@@ -255475,10 +255485,10 @@
       },
       "encoding_kind": "SCOPED64",
       "group": "AMO",
-      "id": "pto_scoped_sw_and_32_7ef0872d5502_scoped_intra",
+      "id": "pto_scoped_sw_clr_32_7ef0872d5502_scoped_intra",
       "length_bits": 64,
-      "mnemonic": "SW.AND",
-      "note": "SW.AND atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "mnemonic": "SW.CLR",
+      "note": "SW.CLR atomically replaces the aligned 32-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "parts": [
         {
           "segments": [
@@ -255558,7 +255568,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "sw_and_32_7ef0872d5502_scoped_intra",
+      "pto_source_form_id": "sw_clr_32_7ef0872d5502_scoped_intra",
       "source": {
         "file": "state/pto_scalar_forms.json",
         "form_id": "sw_and_32_7ef0872d5502_scoped_intra"
@@ -255571,14 +255581,14 @@
         "uop_kind": "AMO"
       },
       "uop_group": "AMO",
-      "pto_base_form_id": "sw_and_32_7ef0872d5502",
+      "pto_base_form_id": "sw_clr_32_7ef0872d5502",
       "pto_scope": "IntraCore",
       "pto_scope_code": 1,
       "implementation_status": "published-architecture-form",
       "decoder_dispatch": "scoped-sail-dispatch"
     },
     {
-      "asm": "sw.and<.{rl}>.private [SrcL], SrcR",
+      "asm": "sw.clr<.{rl}>.private [SrcL], SrcR",
       "encoding": {
         "length_bits": 64,
         "parts": [
@@ -255688,10 +255698,10 @@
       },
       "encoding_kind": "SCOPED64",
       "group": "AMO",
-      "id": "pto_scoped_sw_and_32_7ef0872d5502_scoped_private",
+      "id": "pto_scoped_sw_clr_32_7ef0872d5502_scoped_private",
       "length_bits": 64,
-      "mnemonic": "SW.AND",
-      "note": "SW.AND atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "mnemonic": "SW.CLR",
+      "note": "SW.CLR atomically replaces the aligned 32-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "parts": [
         {
           "segments": [
@@ -255771,7 +255781,7 @@
         }
       ],
       "pto_source_constraints": [],
-      "pto_source_form_id": "sw_and_32_7ef0872d5502_scoped_private",
+      "pto_source_form_id": "sw_clr_32_7ef0872d5502_scoped_private",
       "source": {
         "file": "state/pto_scalar_forms.json",
         "form_id": "sw_and_32_7ef0872d5502_scoped_private"
@@ -255784,7 +255794,7 @@
         "uop_kind": "AMO"
       },
       "uop_group": "AMO",
-      "pto_base_form_id": "sw_and_32_7ef0872d5502",
+      "pto_base_form_id": "sw_clr_32_7ef0872d5502",
       "pto_scope": "Private",
       "pto_scope_code": 0,
       "implementation_status": "published-architecture-form",
