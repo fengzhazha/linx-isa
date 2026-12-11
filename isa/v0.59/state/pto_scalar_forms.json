@@ -23565,7 +23565,7 @@
       "status": "accepted"
     },
     {
-      "asm": "ld.and<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "ld.clr<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "constraints": [],
       "encoding": [
         {
@@ -23650,13 +23650,13 @@
           "width": 1
         }
       ],
-      "form_id": "ld_and_32_2a46b3003480",
+      "form_id": "ld_clr_32_2a46b3003480",
       "length_bits": 32,
-      "mnemonic": "LD.AND",
+      "mnemonic": "LD.CLR",
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "LD.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "semantic_summary": "LD.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "status": "accepted"
     },
     {
@@ -25681,7 +25681,7 @@
       "status": "accepted"
     },
     {
-      "asm": "lw.and<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "lw.clr<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "constraints": [],
       "encoding": [
         {
@@ -25766,13 +25766,13 @@
           "width": 1
         }
       ],
-      "form_id": "lw_and_32_f8dd9866b069",
+      "form_id": "lw_clr_32_f8dd9866b069",
       "length_bits": 32,
-      "mnemonic": "LW.AND",
+      "mnemonic": "LW.CLR",
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "LW.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "semantic_summary": "LW.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "status": "accepted"
     },
     {
@@ -29042,7 +29042,7 @@
       "status": "accepted"
     },
     {
-      "asm": "sd.and<.{rl}> [SrcL], SrcR",
+      "asm": "sd.clr<.{rl}> [SrcL], SrcR",
       "constraints": [],
       "encoding": [
         {
@@ -29091,13 +29091,13 @@
           "width": 1
         }
       ],
-      "form_id": "sd_and_32_71963e1769c2",
+      "form_id": "sd_clr_32_71963e1769c2",
       "length_bits": 32,
-      "mnemonic": "SD.AND",
+      "mnemonic": "SD.CLR",
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "SD.AND atomically replaces the aligned 64-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "semantic_summary": "SD.CLR atomically replaces the aligned 64-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "status": "accepted"
     },
     {
@@ -32447,7 +32447,7 @@
       "status": "accepted"
     },
     {
-      "asm": "sw.and<.{rl}> [SrcL], SrcR",
+      "asm": "sw.clr<.{rl}> [SrcL], SrcR",
       "constraints": [],
       "encoding": [
         {
@@ -32496,13 +32496,13 @@
           "width": 1
         }
       ],
-      "form_id": "sw_and_32_7ef0872d5502",
+      "form_id": "sw_clr_32_7ef0872d5502",
       "length_bits": 32,
-      "mnemonic": "SW.AND",
+      "mnemonic": "SW.CLR",
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "SW.AND atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "semantic_summary": "SW.CLR atomically replaces the aligned 32-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "status": "accepted"
     },
     {
@@ -91947,7 +91947,7 @@
       ]
     },
     {
-      "base_form_id": "ld_and_32_2a46b3003480",
+      "base_form_id": "ld_clr_32_2a46b3003480",
       "base_form_index": 316,
       "constraints": [],
       "encoding": [
@@ -92063,18 +92063,18 @@
           "width": 1
         }
       ],
-      "form_id": "ld_and_32_2a46b3003480_scoped_private",
+      "form_id": "ld_clr_32_2a46b3003480_scoped_private",
       "inner_length_bits": 32,
       "length_bits": 64,
-      "mnemonic": "LD.AND",
+      "mnemonic": "LD.CLR",
       "scope": "Private",
       "scope_code": 0,
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "LD.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "semantic_summary": "LD.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "status": "accepted",
-      "asm": "ld.and<.{aq,.private rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "ld.clr<.{aq,.private rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "assembly": [
         "ld.and<.{aq,.private rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}"
       ],
@@ -92090,7 +92090,7 @@
       ]
     },
     {
-      "base_form_id": "ld_and_32_2a46b3003480",
+      "base_form_id": "ld_clr_32_2a46b3003480",
       "base_form_index": 316,
       "constraints": [],
       "encoding": [
@@ -92206,18 +92206,18 @@
           "width": 1
         }
       ],
-      "form_id": "ld_and_32_2a46b3003480_scoped_intra",
+      "form_id": "ld_clr_32_2a46b3003480_scoped_intra",
       "inner_length_bits": 32,
       "length_bits": 64,
-      "mnemonic": "LD.AND",
+      "mnemonic": "LD.CLR",
       "scope": "IntraCore",
       "scope_code": 1,
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "LD.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "semantic_summary": "LD.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "status": "accepted",
-      "asm": "ld.and<.{aq,.intra rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "ld.clr<.{aq,.intra rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "assembly": [
         "ld.and<.{aq,.intra rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}"
       ],
@@ -92233,7 +92233,7 @@
       ]
     },
     {
-      "base_form_id": "ld_and_32_2a46b3003480",
+      "base_form_id": "ld_clr_32_2a46b3003480",
       "base_form_index": 316,
       "constraints": [],
       "encoding": [
@@ -92349,18 +92349,18 @@
           "width": 1
         }
       ],
-      "form_id": "ld_and_32_2a46b3003480_scoped_inter",
+      "form_id": "ld_clr_32_2a46b3003480_scoped_inter",
       "inner_length_bits": 32,
       "length_bits": 64,
-      "mnemonic": "LD.AND",
+      "mnemonic": "LD.CLR",
       "scope": "InterCore",
       "scope_code": 2,
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "LD.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "semantic_summary": "LD.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "status": "accepted",
-      "asm": "ld.and<.{aq,.inter rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "ld.clr<.{aq,.inter rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "assembly": [
         "ld.and<.{aq,.inter rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}"
       ],
@@ -101145,7 +101145,7 @@
       ]
     },
     {
-      "base_form_id": "lw_and_32_f8dd9866b069",
+      "base_form_id": "lw_clr_32_f8dd9866b069",
       "base_form_index": 342,
       "constraints": [],
       "encoding": [
@@ -101261,18 +101261,18 @@
           "width": 1
         }
       ],
-      "form_id": "lw_and_32_f8dd9866b069_scoped_private",
+      "form_id": "lw_clr_32_f8dd9866b069_scoped_private",
       "inner_length_bits": 32,
       "length_bits": 64,
-      "mnemonic": "LW.AND",
+      "mnemonic": "LW.CLR",
       "scope": "Private",
       "scope_code": 0,
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "LW.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "semantic_summary": "LW.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "status": "accepted",
-      "asm": "lw.and<.{aq,.private rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "lw.clr<.{aq,.private rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "assembly": [
         "lw.and<.{aq,.private rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}"
       ],
@@ -101288,7 +101288,7 @@
       ]
     },
     {
-      "base_form_id": "lw_and_32_f8dd9866b069",
+      "base_form_id": "lw_clr_32_f8dd9866b069",
       "base_form_index": 342,
       "constraints": [],
       "encoding": [
@@ -101404,18 +101404,18 @@
           "width": 1
         }
       ],
-      "form_id": "lw_and_32_f8dd9866b069_scoped_intra",
+      "form_id": "lw_clr_32_f8dd9866b069_scoped_intra",
       "inner_length_bits": 32,
       "length_bits": 64,
-      "mnemonic": "LW.AND",
+      "mnemonic": "LW.CLR",
       "scope": "IntraCore",
       "scope_code": 1,
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "LW.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "semantic_summary": "LW.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "status": "accepted",
-      "asm": "lw.and<.{aq,.intra rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "lw.clr<.{aq,.intra rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "assembly": [
         "lw.and<.{aq,.intra rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}"
       ],
@@ -101431,7 +101431,7 @@
       ]
     },
     {
-      "base_form_id": "lw_and_32_f8dd9866b069",
+      "base_form_id": "lw_clr_32_f8dd9866b069",
       "base_form_index": 342,
       "constraints": [],
       "encoding": [
@@ -101547,18 +101547,18 @@
           "width": 1
         }
       ],
-      "form_id": "lw_and_32_f8dd9866b069_scoped_inter",
+      "form_id": "lw_clr_32_f8dd9866b069_scoped_inter",
       "inner_length_bits": 32,
       "length_bits": 64,
-      "mnemonic": "LW.AND",
+      "mnemonic": "LW.CLR",
       "scope": "InterCore",
       "scope_code": 2,
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "LW.AND atomically stores the width-sized bitwise AND and publishes the prior memory value.",
+      "semantic_summary": "LW.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.",
       "status": "accepted",
-      "asm": "lw.and<.{aq,.inter rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
+      "asm": "lw.clr<.{aq,.inter rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}",
       "assembly": [
         "lw.and<.{aq,.inter rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}"
       ],
@@ -109872,7 +109872,7 @@
       ]
     },
     {
-      "base_form_id": "sd_and_32_71963e1769c2",
+      "base_form_id": "sd_clr_32_71963e1769c2",
       "base_form_index": 387,
       "constraints": [],
       "encoding": [
@@ -109952,18 +109952,18 @@
           "width": 1
         }
       ],
-      "form_id": "sd_and_32_71963e1769c2_scoped_private",
+      "form_id": "sd_clr_32_71963e1769c2_scoped_private",
       "inner_length_bits": 32,
       "length_bits": 64,
-      "mnemonic": "SD.AND",
+      "mnemonic": "SD.CLR",
       "scope": "Private",
       "scope_code": 0,
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "SD.AND atomically replaces the aligned 64-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "semantic_summary": "SD.CLR atomically replaces the aligned 64-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "status": "accepted",
-      "asm": "sd.and<.{rl}>.private [SrcL], SrcR",
+      "asm": "sd.clr<.{rl}>.private [SrcL], SrcR",
       "assembly": [
         "sd.and<.{rl}>.private [SrcL], SrcR"
       ],
@@ -109979,7 +109979,7 @@
       ]
     },
     {
-      "base_form_id": "sd_and_32_71963e1769c2",
+      "base_form_id": "sd_clr_32_71963e1769c2",
       "base_form_index": 387,
       "constraints": [],
       "encoding": [
@@ -110059,18 +110059,18 @@
           "width": 1
         }
       ],
-      "form_id": "sd_and_32_71963e1769c2_scoped_intra",
+      "form_id": "sd_clr_32_71963e1769c2_scoped_intra",
       "inner_length_bits": 32,
       "length_bits": 64,
-      "mnemonic": "SD.AND",
+      "mnemonic": "SD.CLR",
       "scope": "IntraCore",
       "scope_code": 1,
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "SD.AND atomically replaces the aligned 64-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "semantic_summary": "SD.CLR atomically replaces the aligned 64-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "status": "accepted",
-      "asm": "sd.and<.{rl}>.intra [SrcL], SrcR",
+      "asm": "sd.clr<.{rl}>.intra [SrcL], SrcR",
       "assembly": [
         "sd.and<.{rl}>.intra [SrcL], SrcR"
       ],
@@ -110086,7 +110086,7 @@
       ]
     },
     {
-      "base_form_id": "sd_and_32_71963e1769c2",
+      "base_form_id": "sd_clr_32_71963e1769c2",
       "base_form_index": 387,
       "constraints": [],
       "encoding": [
@@ -110166,18 +110166,18 @@
           "width": 1
         }
       ],
-      "form_id": "sd_and_32_71963e1769c2_scoped_inter",
+      "form_id": "sd_clr_32_71963e1769c2_scoped_inter",
       "inner_length_bits": 32,
       "length_bits": 64,
-      "mnemonic": "SD.AND",
+      "mnemonic": "SD.CLR",
       "scope": "InterCore",
       "scope_code": 2,
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "SD.AND atomically replaces the aligned 64-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "semantic_summary": "SD.CLR atomically replaces the aligned 64-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "status": "accepted",
-      "asm": "sd.and<.{rl}>.inter [SrcL], SrcR",
+      "asm": "sd.clr<.{rl}>.inter [SrcL], SrcR",
       "assembly": [
         "sd.and<.{rl}>.inter [SrcL], SrcR"
       ],
@@ -115932,7 +115932,7 @@
       ]
     },
     {
-      "base_form_id": "sw_and_32_7ef0872d5502",
+      "base_form_id": "sw_clr_32_7ef0872d5502",
       "base_form_index": 442,
       "constraints": [],
       "encoding": [
@@ -116012,18 +116012,18 @@
           "width": 1
         }
       ],
-      "form_id": "sw_and_32_7ef0872d5502_scoped_private",
+      "form_id": "sw_clr_32_7ef0872d5502_scoped_private",
       "inner_length_bits": 32,
       "length_bits": 64,
-      "mnemonic": "SW.AND",
+      "mnemonic": "SW.CLR",
       "scope": "Private",
       "scope_code": 0,
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "SW.AND atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "semantic_summary": "SW.CLR atomically replaces the aligned 32-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "status": "accepted",
-      "asm": "sw.and<.{rl}>.private [SrcL], SrcR",
+      "asm": "sw.clr<.{rl}>.private [SrcL], SrcR",
       "assembly": [
         "sw.and<.{rl}>.private [SrcL], SrcR"
       ],
@@ -116039,7 +116039,7 @@
       ]
     },
     {
-      "base_form_id": "sw_and_32_7ef0872d5502",
+      "base_form_id": "sw_clr_32_7ef0872d5502",
       "base_form_index": 442,
       "constraints": [],
       "encoding": [
@@ -116119,18 +116119,18 @@
           "width": 1
         }
       ],
-      "form_id": "sw_and_32_7ef0872d5502_scoped_intra",
+      "form_id": "sw_clr_32_7ef0872d5502_scoped_intra",
       "inner_length_bits": 32,
       "length_bits": 64,
-      "mnemonic": "SW.AND",
+      "mnemonic": "SW.CLR",
       "scope": "IntraCore",
       "scope_code": 1,
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "SW.AND atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "semantic_summary": "SW.CLR atomically replaces the aligned 32-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "status": "accepted",
-      "asm": "sw.and<.{rl}>.intra [SrcL], SrcR",
+      "asm": "sw.clr<.{rl}>.intra [SrcL], SrcR",
       "assembly": [
         "sw.and<.{rl}>.intra [SrcL], SrcR"
       ],
@@ -116146,7 +116146,7 @@
       ]
     },
     {
-      "base_form_id": "sw_and_32_7ef0872d5502",
+      "base_form_id": "sw_clr_32_7ef0872d5502",
       "base_form_index": 442,
       "constraints": [],
       "encoding": [
@@ -116226,18 +116226,18 @@
           "width": 1
         }
       ],
-      "form_id": "sw_and_32_7ef0872d5502_scoped_inter",
+      "form_id": "sw_clr_32_7ef0872d5502_scoped_inter",
       "inner_length_bits": 32,
       "length_bits": 64,
-      "mnemonic": "SW.AND",
+      "mnemonic": "SW.CLR",
       "scope": "InterCore",
       "scope_code": 2,
       "semantic_family": "AMO",
       "semantic_group": "AMO",
       "semantic_handler": "AtomicReadModifyWrite",
-      "semantic_summary": "SW.AND atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value.",
+      "semantic_summary": "SW.CLR atomically replaces the aligned 32-bit memory value with its bitwise clear of SrcR; it does not publish the old value.",
       "status": "accepted",
-      "asm": "sw.and<.{rl}>.inter [SrcL], SrcR",
+      "asm": "sw.clr<.{rl}>.inter [SrcL], SrcR",
       "assembly": [
         "sw.and<.{rl}>.inter [SrcL], SrcR"
       ],
