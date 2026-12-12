@@ -19,7 +19,7 @@
 
 ## 编码格式
 
-![SW.CLR](../../../figs/bitfield/svg/Instruction_32bit/SW.AND.svg)
+![SW.CLR](../../../figs/bitfield/svg/Instruction_32bit/SW.CLR.svg)
 
 !!! note "编码说明（v0.58 store-op op5 编码）"
 

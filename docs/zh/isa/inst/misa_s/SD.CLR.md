@@ -13,7 +13,7 @@
 
 ## 编码格式
 
-![SD.CLR](../../../figs/bitfield/svg/Instruction_32bit/SD.AND.svg)
+![SD.CLR](../../../figs/bitfield/svg/Instruction_32bit/SD.CLR.svg)
 
 !!! note "编码说明（v0.58 store-op op5 编码）"
 

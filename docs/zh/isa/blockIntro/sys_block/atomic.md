@@ -11,7 +11,7 @@ LOAD.OP类指令从左源寄存器SrcL指定的内存位置读出32或64位的�
 |     微指令    |         汇编格式                          |     描述       |
 |--------------|-------------------------------------------|----------------|
 |  LW.ADD   |  lw.add<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}   |  **加**内存字写回，输出原内存字      |
-|  LW.AND   |  lw.and<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}   |  **与**内存字写回，输出原内存字      |
+|  LW.CLR   |  lw.clr<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}   |  **与**内存字写回，输出原内存字      |
 |  LW.OR    |  lw.or<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}    |  **或**内存字写回，输出原内存字      |
 |  LW.XOR   |  lw.xor<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}   |  **异或**内存字写回，输出原内存字    |
 |  LW.SMAX  |  lw.smax<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}    |  内存字比较**有符号最大值**写回，输出原内存字  |
@@ -19,7 +19,7 @@ LOAD.OP类指令从左源寄存器SrcL指定的内存位置读出32或64位的�
 |  LW.SMIN  |  lw.smin<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}    |  内存字比较**有符号最小值**写回，输出原内存字  |
 |  LW.UMIN  |  lw.umin<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}    |  内存字比较**无符号最小值**写回，输出原内存字  |
 |  LD.ADD   |  ld.add<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}   |  **加**内存双字写回，输出原内存双字      |
-|  LD.AND   |  ld.and<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}   |  **与**内存双字写回，输出原内存双字      |
+|  LD.CLR   |  ld.clr<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}   |  **与**内存双字写回，输出原内存双字      |
 |  LD.OR    |  ld.or<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}    |  **或**内存双字写回，输出原内存双字      |
 |  LD.XOR   |  ld.xor<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}   |  **异或**内存双字写回，输出原内存双字    |
 |  LD.SMAX  |  ld.smax<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd}    |  内存双字比较**有符号最大值**写回，输出原内存双字  |
@@ -38,7 +38,7 @@ STORE.OP类指令与LOAD.OP类指令基本功能相同，只不过**没有目的
 |     微指令    |         汇编格式                          |     描述       |
 |--------------|-------------------------------------------|----------------|
 |  SW.ADD   |  sw.add<{.rl}> [SrcL], SrcR   |  **加**内存字写回      |
-|  SW.AND   |  sw.and<{.rl}> [SrcL], SrcR   |  **与**内存字写回      |
+|  SW.CLR   |  sw.clr<{.rl}> [SrcL], SrcR   |  **与**内存字写回      |
 |  SW.OR    |  sw.or<{.rl}> [SrcL], SrcR    |  **或**内存字写回      |
 |  SW.XOR   |  sw.xor<{.rl}> [SrcL], SrcR   |  **异或**内存字写回    |
 |  SW.SMAX  |  sw.smax<{.rl}> [SrcL], SrcR    |  内存字比较**有符号最大值**写回  |
@@ -46,7 +46,7 @@ STORE.OP类指令与LOAD.OP类指令基本功能相同，只不过**没有目的
 |  SW.SMIN  |  sw.smin<{.rl}> [SrcL], SrcR    |  内存字比较**有符号最小值**写回  |
 |  SW.UMIN  |  sw.umin<{.rl}> [SrcL], SrcR    |  内存字比较**无符号最小值**写回  |
 |  SD.ADD   |  sd.add<{.rl}> [SrcL], SrcR   |  **加**内存双字写回      |
-|  SD.AND   |  sd.and<{.rl}> [SrcL], SrcR   |  **与**内存双字写回      |
+|  SD.CLR   |  sd.clr<{.rl}> [SrcL], SrcR   |  **与**内存双字写回      |
 |  SD.OR    |  sd.or<{.rl}> [SrcL], SrcR    |  **或**内存双字写回      |
 |  SD.XOR   |  sd.xor<{.rl}> [SrcL], SrcR   |  **异或**内存双字写回    |
 |  SD.SMAX  |  sd.smax<{.rl}> [SrcL], SrcR    |  内存双字比较**有符号最大值**写回  |

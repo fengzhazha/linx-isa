@@ -25,7 +25,7 @@
 
 ## 编码格式
 
-![LD.CLR](../../../figs/bitfield/svg/Instruction_32bit/LD.AND.svg)
+![LD.CLR](../../../figs/bitfield/svg/Instruction_32bit/LD.CLR.svg)
 
 ## 执行方式
 
