@@ -811,7 +811,7 @@ nav:
         - 原子操作:
             - 简介: isa/blockIntro/sys_block/atomic.md
             - LD.ADD: isa/inst/misa_s/LD.ADD.md
-            - LD.AND: isa/inst/misa_s/LD.AND.md
+            - LD.CLR: isa/inst/misa_s/LD.CLR.md
             - LD.OR: isa/inst/misa_s/LD.OR.md
             - LD.XOR: isa/inst/misa_s/LD.XOR.md
             - LD.SMAX: isa/inst/misa_s/LD.SMAX.md
@@ -819,7 +819,7 @@ nav:
             - LD.UMAX: isa/inst/misa_s/LD.UMAX.md
             - LD.UMIN: isa/inst/misa_s/LD.UMIN.md
             - SD.ADD: isa/inst/misa_s/SD.ADD.md
-            - SD.AND: isa/inst/misa_s/SD.AND.md
+            - SD.CLR: isa/inst/misa_s/SD.CLR.md
             - SD.OR: isa/inst/misa_s/SD.OR.md
             - SD.XOR: isa/inst/misa_s/SD.XOR.md
             - SD.SMAX: isa/inst/misa_s/SD.SMAX.md
@@ -827,7 +827,7 @@ nav:
             - SD.UMAX: isa/inst/misa_s/SD.UMAX.md
             - SD.UMIN: isa/inst/misa_s/SD.UMIN.md
             - LW.ADD: isa/inst/misa_s/LW.ADD.md
-            - LW.AND: isa/inst/misa_s/LW.AND.md
+            - LW.CLR: isa/inst/misa_s/LW.CLR.md
             - LW.OR: isa/inst/misa_s/LW.OR.md
             - LW.XOR: isa/inst/misa_s/LW.XOR.md
             - LW.SMAX: isa/inst/misa_s/LW.SMAX.md
@@ -835,7 +835,7 @@ nav:
             - LW.UMAX: isa/inst/misa_s/LW.UMAX.md
             - LW.UMIN: isa/inst/misa_s/LW.UMIN.md
             - SW.ADD: isa/inst/misa_s/SW.ADD.md
-            - SW.AND: isa/inst/misa_s/SW.AND.md
+            - SW.CLR: isa/inst/misa_s/SW.CLR.md
             - SW.OR: isa/inst/misa_s/SW.OR.md
             - SW.XOR: isa/inst/misa_s/SW.XOR.md
             - SW.SMAX: isa/inst/misa_s/SW.SMAX.md
