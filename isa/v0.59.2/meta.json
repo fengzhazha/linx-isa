@@ -28,8 +28,8 @@
     },
     "system_registers": {
       "path": "isa/v0.59/state/pto_system_registers.json",
-      "sha256": "308456fe28ce4dab1b90e802f316c8b8d65fe5afcd86a672dcf3804bf73fc668",
-      "count": 100,
+      "sha256": "08307b235a97f10f852b6428be59b551248f1e0ff32245f1195b6b01609a12a3",
+      "count": 103,
       "upstream_path": "spec/catalog/system-registers.json",
       "upstream_sha256": "5694af24779c48bd81e87b0304ad97c9cb6bab8d4a11498c2ba5c5bb628171a2"
     },

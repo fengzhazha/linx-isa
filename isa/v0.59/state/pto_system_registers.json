@@ -2,7 +2,7 @@
   "system_register_address_bits": 24,
   "system_register_file_index_bits": 16,
   "isa": "PTO Instruction Set Architecture",
-  "register_definition_count": 100,
+  "register_definition_count": 103,
   "registers": [
     {
       "access": "RW",
@@ -72,6 +72,18 @@
     },
     {
       "access": "RO",
+      "address": "0x0028",
+      "name": "CORE_PGAS_BASE",
+      "scope": "base"
+    },
+    {
+      "access": "RO",
+      "address": "0x0029",
+      "name": "CORE_PGAS_LIMIT",
+      "scope": "base"
+    },
+    {
+      "access": "RO",
       "address": "0x0050",
       "name": "BLOCKNUM",
       "scope": "base"
@@ -110,6 +122,12 @@
       "access": "RW",
       "low_index": "0xF03",
       "name": "TRAPARG0_ACRn",
+      "scope": "context-family"
+    },
+    {
+      "access": "RW",
+      "low_index": "0xF04",
+      "name": "EBSTATEP_ACRn",
       "scope": "context-family"
     },
     {
@@ -1085,6 +1103,29 @@
         "selects-and-binds-message-context"
       ],
       "write": "message-config"
+    },
+    {
+      "id": "core-pgas-range",
+      "behavior_status": "architectural-active",
+      "read": "core-indexed-pgas-range",
+      "registers": [
+        "CORE_PGAS_BASE",
+        "CORE_PGAS_LIMIT"
+      ],
+      "reset": "platform-configuration-default-zero",
+      "side_effects": [],
+      "write": "reject-read-only"
+    },
+    {
+      "id": "exception-status-pointer-storage",
+      "behavior_status": "storage-only",
+      "read": "stored-value-with-low-six-bits-zero",
+      "registers": [
+        "EBSTATEP_ACRn"
+      ],
+      "reset": "zero",
+      "side_effects": [],
+      "write": "store-value-clearing-low-six-bits"
     }
   ],
   "schema_version": 1,

@@ -49,7 +49,14 @@ def build() -> tuple[dict[str, Any], dict[str, Any]]:
         key: lock[key]
         for key in ("encoding_abi", "encoding_projection_sha256", "release")
     }
-    inherited_sources = prior_manifest["authoritative_sources"]
+    inherited_sources = dict(prior_manifest["authoritative_sources"])
+    registers_path = ROOT / inherited_sources["system_registers"]["path"]
+    registers = load(registers_path)
+    inherited_sources["system_registers"] = {
+        **inherited_sources["system_registers"],
+        "sha256": sha256(registers_path),
+        "count": len(registers["registers"]),
+    }
     for source in inherited_sources.values():
         path = ROOT / source["path"]
         if not path.is_file() or sha256(path) != source["sha256"]:
