@@ -11,9 +11,10 @@ import json
 
 RELEASE_TAG = "v0.59.2"
 RELEASE_VERSION = "0.59.2"
-ACTIVE_FORM_COUNT = 1306
-ACTIVE_MNEMONIC_COUNT = 561
+ACTIVE_FORM_COUNT = 1230
+ACTIVE_MNEMONIC_COUNT = 532
 OBSOLETE_FORM_COUNT = 193
+REMOVED_FORM_COUNT = 77
 TILE_OPERATION_COUNT = 119
 
 
@@ -32,7 +33,7 @@ def sources_v0592(
         raise ValueError("v0.59.2 source page requires the v0.59.2 release manifest")
     cardinality = manifest.get("cardinality", {})
     if not isinstance(cardinality, Mapping) or (
-        cardinality.get("instructions") != 1499
+        cardinality.get("instructions") != 1423
         or cardinality.get("linx_only_obsolete_forms") != OBSOLETE_FORM_COUNT
         or cardinality.get("linx_only_reserved-unimplemented_forms") != 4
     ):
@@ -59,7 +60,7 @@ def sources_v0592(
             "手册收录",
             f"{ACTIVE_FORM_COUNT} 个有效或预留形式，{ACTIVE_MNEMONIC_COUNT} 个目录助记符",
         ),
-        ("已从手册移除", f"{OBSOLETE_FORM_COUNT} 个 obsolete 形式"),
+        ("已从手册移除", f"{OBSOLETE_FORM_COUNT} 个 obsolete 形式，另 {REMOVED_FORM_COUNT} 个 PTO 退役形式"),
         ("Tile 操作", f"{TILE_OPERATION_COUNT} 个；VEC、SFU、TLSU、CUBE 均保留"),
         ("PTO 标签", str(lock["publication"]["tag"])),
         ("PTO 源提交", str(source["commit"])),
