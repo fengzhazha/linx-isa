@@ -21,10 +21,10 @@
     "default_profile_changed": false
   },
   "cardinality": {
-    "instructions": 1499,
-    "common_forms": 578,
+    "instructions": 1423,
+    "common_forms": 550,
     "linx_only_forms": 216,
-    "scoped_forms": 705,
+    "scoped_forms": 657,
     "linx_only_obsolete_forms": 193,
     "linx_only_retained_forms": 19,
     "linx_only_reserved-unimplemented_forms": 4
@@ -60,7 +60,7 @@
     },
     "catalog": {
       "path": "isa/v0.59.2/linxisa-v0.59.2.json",
-      "sha256": "7c451f25e6f18b2568b64241c35091a5b148b2b5576ff55c65aef621841d56d5"
+      "sha256": "191bea97d62ceaf0f8d5165680ab470d440225e5ea978f2b86801afe1dd177c1"
     },
     "pto_lock": {
       "path": "isa/v0.59/pto-spec.lock.json",
@@ -78,7 +78,7 @@
   },
   "catalog": {
     "path": "isa/v0.59.2/linxisa-v0.59.2.json",
-    "sha256": "7c451f25e6f18b2568b64241c35091a5b148b2b5576ff55c65aef621841d56d5",
+    "sha256": "191bea97d62ceaf0f8d5165680ab470d440225e5ea978f2b86801afe1dd177c1",
     "schema": "linxisa.catalog.v0",
     "status": "published-specification-catalog"
   },

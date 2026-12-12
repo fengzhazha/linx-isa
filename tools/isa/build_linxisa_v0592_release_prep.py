@@ -81,16 +81,17 @@ def build() -> tuple[dict[str, Any], dict[str, Any]]:
             "sha256": sha256(DECISION),
         },
     }
+    form_counts = catalog["release_status"]["form_counts"]
     meta = {
         "isa": "LinxISA",
         "version": "0.59.2",
         "status": "published-specification",
         "instruction_lengths_bits": [16, 32, 48, 64],
         "cardinality": {
-            "instructions": 1499,
-            "common_forms": 578,
-            "linx_only_forms": 216,
-            "scoped_forms": 705,
+            "instructions": form_counts["instructions"],
+            "common_forms": form_counts["common_forms"],
+            "linx_only_forms": form_counts["linx_only_forms"],
+            "scoped_forms": form_counts["scoped_forms"],
             **{f"linx_only_{key}_forms": value for key, value in counts.items()},
         },
         "authoritative_sources": sources,

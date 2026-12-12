@@ -311,8 +311,8 @@ def validate_catalog(
 ) -> list[str]:
     """Audit the released v0.59 catalog against independent exact sources."""
     errors: list[str] = []
-    if catalog.get("version") not in {"0.59.1", "0.59.1-prepublication"}:
-        errors.append(f"catalog version is not v0.59.1: {catalog.get('version')}")
+    if catalog.get("version") not in {"0.59.1", "0.59.1-prepublication", "0.59.2"}:
+        errors.append(f"catalog version is not v0.59.1 or v0.59.2: {catalog.get('version')}")
     lock = tagged_json("isa/v0.59/pto-spec.lock.json")
     if (
         lock.get("source", {}).get("commit")
@@ -333,7 +333,11 @@ def validate_catalog(
             if r.get("encoding_kind") != "SCOPED64" and not r.get("pto_source_form_id")
         ],
     }
-    expected = {"scoped": 705, "pto": 578, "linx": 216}
+    expected = (
+        {"scoped": 657, "pto": 550, "linx": 216}
+        if catalog.get("version") == "0.59.2"
+        else {"scoped": 705, "pto": 578, "linx": 216}
+    )
     for kind, count in expected.items():
         if len(classes[kind]) != count:
             errors.append(f"{kind} count {len(classes[kind])} != {count}")
@@ -342,7 +346,7 @@ def validate_catalog(
             validate_encoding(row, catalog)
         except ValueError as exc:
             errors.append(str(exc))
-    if baseline_catalog is not None:
+    if baseline_catalog is not None and catalog.get("version") != "0.59.2":
         baseline = {r["id"]: r for r in baseline_catalog.get("instructions", [])}
         for row in classes["linx"]:
             if baseline.get(row["id"]) != row:

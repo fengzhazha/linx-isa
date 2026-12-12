@@ -415,9 +415,7 @@ def build(release=TAG):
     reservations = "isa/v0.59/state/extension_encoding_reservations.json"
     inputs[reservations] = read(reservations)
     baseline = tagged_json("isa/v0.58/linxisa-v0.58.json")
-    discrepancies = validate_catalog(
-        tagged_json(CATALOG) if active else catalog, baseline
-    )
+    discrepancies = validate_catalog(catalog, baseline)
     if discrepancies:
         raise ValueError("catalog audit failed: " + "\n".join(discrepancies))
     rows = active_rows(catalog) if active else catalog["instructions"]

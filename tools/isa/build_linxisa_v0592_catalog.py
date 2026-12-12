@@ -11,9 +11,12 @@ import re
 from pathlib import Path
 from typing import Any
 
+from build_linxisa_v0591_candidate import compile_encoding, raw_parts
+
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "isa/v0.59/linxisa-v0.59.json"
+COMMAND_FORMS = ROOT / "isa/v0.59/state/pto_command_forms.json"
 RESERVATIONS = ROOT / "isa/v0.59/state/extension_encoding_reservations.json"
 OUTPUT = ROOT / "isa/v0.59.2/linxisa-v0.59.2.json"
 BASELINE_SHA256 = "490defb827d2aecd5c63fe231467d2a3416e5ce0361b65a65f507d9fab08079c"
@@ -32,6 +35,18 @@ OBSOLETE_BLOCKS = {
 ENCODING_ONLY = {"DMA.FREE.L", "DMA.FREE.S", "MCOPY.DL", "MCOPY.DS"}
 
 SCALAR_AMO_AND = {"LD.AND", "LW.AND", "SD.AND", "SW.AND"}
+
+REMOVED_0592 = {
+    "LR.B", "LR.H", "LR.W", "LR.D",
+    "SC.B", "SC.H", "SC.W", "SC.D",
+    "SB.PCR", "SH.PCR", "SW.PCR", "SD.PCR",
+    "SB.SUB", "SH.SUB", "SW.SUB", "SD.SUB",
+    "DMA", "BWT", "ASSERT", "LSRGET",
+    "DC.CVA", "DC.CIVA", "DC.ISW", "DC.CSW", "DC.CISW",
+    "TLB.IA", "TLB.IV", "TLB.IAV", "TLB.IALL",
+}
+
+B_HINT_FORM_ID = "b_hint_32_br_likely"
 
 
 def _redefine_scalar_amo_clear(item: dict[str, Any]) -> bool:
@@ -89,6 +104,12 @@ def build() -> dict[str, Any]:
     document = copy.deepcopy(load(BASELINE))
     if document.get("version") != "0.59.1" or document.get("instruction_count") != 1499:
         raise ValueError("0.59.2 requires the published 0.59.1 catalog baseline")
+
+    document["instructions"] = [
+        item
+        for item in document["instructions"]
+        if item.get("mnemonic") not in REMOVED_0592
+    ]
 
     reservations = load(RESERVATIONS)["reservations"]
     counts = {"obsolete": 0, "retained": 0, "reserved-unimplemented": 0}
@@ -152,6 +173,70 @@ def build() -> dict[str, Any]:
     if renamed != 16:
         raise ValueError(f"expected 16 scalar AMO AND forms, found {renamed}")
 
+    command = load(COMMAND_FORMS)
+    hint_form = next(
+        form for form in command["forms"] if form["form_id"] == B_HINT_FORM_ID
+    )
+    hint_prior = next(
+        item
+        for item in document["instructions"]
+        if item.get("mnemonic") == "B.HINT"
+        and str(item.get("asm", "")).startswith("B.HINT {BR.")
+    )
+    hint_parts = compile_encoding(hint_form)
+    hint = copy.deepcopy(hint_prior)
+    hint.update(
+        {
+            "id": hint_form["form_id"],
+            "uid": hashlib.sha1(hint_form["form_id"].encode("utf-8")).hexdigest()[:12],
+            "mnemonic": hint_form["mnemonic"],
+            "asm": hint_form["asm"],
+            "length_bits": int(hint_form["length_bits"]),
+            "encoding_kind": hint_form["encoding_kind"],
+            "parts": raw_parts(hint_parts, hint_form["form_id"]),
+            "encoding": {
+                "length_bits": int(hint_form["length_bits"]),
+                "parts": hint_parts,
+            },
+            "pto_source_form_id": hint_form["form_id"],
+            "pto_source_constraints": copy.deepcopy(
+                hint_form.get("constraints", [])
+            ),
+            "source": {
+                "file": "state/pto_command_forms.json",
+                "form_id": hint_form["form_id"],
+            },
+            "note": hint_form.get("semantic_summary", hint_prior["note"]),
+        }
+    )
+    hint_index = max(
+        index
+        for index, item in enumerate(document["instructions"])
+        if item.get("mnemonic") == "B.HINT"
+    )
+    document["instructions"].insert(hint_index + 1, hint)
+
+    instructions = document["instructions"]
+    form_counts = {
+        "instructions": len(instructions),
+        "common_forms": sum(
+            1
+            for item in instructions
+            if item.get("pto_source_form_id")
+            and item.get("encoding_kind") != "SCOPED64"
+        ),
+        "scoped_forms": sum(
+            1 for item in instructions if item.get("encoding_kind") == "SCOPED64"
+        ),
+        "linx_only_forms": sum(
+            1
+            for item in instructions
+            if not item.get("pto_source_form_id")
+            and item.get("encoding_kind") != "SCOPED64"
+        ),
+    }
+    document["instruction_count"] = form_counts["instructions"]
+
     document["version"] = "0.59.2"
     document["release_status"] = {
         **document["release_status"],
@@ -160,6 +245,7 @@ def build() -> dict[str, Any]:
         "source_version": "0.59.1",
         "architecture_status_schema": "linxisa.instruction-status.v1",
         "linx_only_status_counts": counts,
+        "form_counts": form_counts,
         "obsolete_encoding_reservations": sorted(obsolete_reservations),
         "decision": "docs/architecture/linx-two-level-block-obsolescence.md",
         "scalar_amo_and_to_clr": {
@@ -167,6 +253,8 @@ def build() -> dict[str, Any]:
             "forms": sorted(SCALAR_AMO_AND),
             "operation": "old_value AND NOT(operand)",
         },
+        "removed_forms_0592": sorted(REMOVED_0592),
+        "b_hint_br_likely_form_id": B_HINT_FORM_ID,
     }
     return document
 
