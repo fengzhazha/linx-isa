@@ -19,3 +19,5 @@ The naming and addressing space of this register differs in each ACR, as follows
 | ACRn | EBSTATEP_ACRn | 0xnf40 |
 
 Among them, the "_ACR{m}" suffix indicates that the register is accessed from ACR{m}.
+
+> The 0.59.2 PTO context-register projection defines `EBSTATEP_ACRn` at low index `0xF04` (ACRn address `0xnf04`): reset zero, low six bits cleared on write, 64-byte aligned, manager-only. The `0xnf40` addresses in the table above are historical Linx addresses kept for old documentation.

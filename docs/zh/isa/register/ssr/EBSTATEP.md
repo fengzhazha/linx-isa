@@ -19,3 +19,5 @@ EBSTATE可以被看做是一个64位值的数组，其内容和块引擎相关�
 | ACRn   | EBSTATEP_ACRn  | 0xnf40 |
 
 其中，“_ACR{m}”后缀表示该寄存器从ACR{m}访问。
+
+> 0.59.2 的 PTO 上下文寄存器投影把 `EBSTATEP_ACRn` 定义在低索引 `0xF04`（ACRn 地址 `0xnf04`），复位 0，写时清零低 6 位，要求 64 字节对齐，仅 manager 软件可访问。上表中的 `0xnf40` 为历史 Linx 地址，仅用于解释旧文档。
