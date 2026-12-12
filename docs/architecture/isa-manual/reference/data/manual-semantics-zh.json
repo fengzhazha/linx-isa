@@ -33027,6 +33027,62 @@
       },
       "source_commit": "a89a53d48f5708328be609fe2e6296ac8bdb4bc2",
       "source_path": "asl/scalar/alu/XORW.asl"
+    },
+    "b_hint_32_br_likely": {
+      "mnemonic": "B.HINT",
+      "reader_path": "docs/site/i18n/zh-CN/docusaurus-plugin-content-docs-reference/current/block/lifecycle/B.HINT.md",
+      "roles": {
+        "constraints": {
+          "heading": "合法性与故障边界",
+          "statements": [
+            "BR.LIKELY 仅在活动 block 的头部合法，并与普通 B.HINT 共用每块至多一条提示的限制。",
+            "头部位置错误、重复提示或提示状态不可用时，在任何提示状态改变之前引发 Fault_BundleControl。",
+            "目标不可用、不对齐或未被选择时只忽略预测，不产生功能异常，也不改变真实目标。"
+          ]
+        },
+        "effects": {
+          "heading": "状态效果",
+          "statements": [
+            "成功执行把 V 与 simm16 记录为活动 block 的待处理预测状态，并且不产生内存效果。",
+            "普通编码使 TPC 前进 4 字节；预测状态随 block 提交清除。",
+            "该预测不改变真实间接跳转目标、异常、退休和结果。"
+          ]
+        },
+        "example": {
+          "heading": "非规范示例",
+          "statements": [
+            "以下为非规范示例，仅用于说明当前所有者，不替代其定义。",
+            "B.HINT BR.LIKELY 8",
+            "它预测 block BPC 之后 8 个半字的目标；真实跳转目标仍由 IND 指令决定。"
+          ]
+        },
+        "inputs-outputs": {
+          "heading": "编码字段",
+          "statements": [
+            "编码为 mask 0x00007fff / match 0x00002033。",
+            "simm16，位 31..16：有符号半字偏移，相对 block BPC，范围 [-65536, +65534] 字节，2 字节对齐。",
+            "V，位 15：预测有效性；0 表示预测不可用。",
+            "simm16=0 预测目标等于 block BPC。"
+          ]
+        },
+        "mechanism": {
+          "heading": "位置与机制",
+          "statements": [
+            "BR.LIKELY 是普通 block 头部命令，仅在 IND 间接跳转中有意义；其它转移类型忽略该预测。",
+            "它与普通 B.HINT 共用每块至多一条的限制。",
+            "硬件只把 V 与 simm16 保留为待处理的预测状态；解码、合法性、控制流和提交不读取该预测。"
+          ]
+        },
+        "purpose": {
+          "heading": "B.HINT BR.LIKELY 的作用",
+          "statements": [
+            "B.HINT 为 block 附加建议性信息。",
+            "BR.LIKELY 形式提供间接跳转目标预测，只影响取指与预测，不改变功能目标。"
+          ]
+        }
+      },
+      "source_commit": "a89a53d48f5708328be609fe2e6296ac8bdb4bc2",
+      "source_path": "asl/block/lifecycle/B.HINT.asl"
     }
   },
   "schema": "linxisa.manual.semantics-zh.v1",
