@@ -21,7 +21,7 @@ class ManualV0592SourcesTest(unittest.TestCase):
             manifest,
             lock,
         )
-        for literal in ("1306", "561", "193", "119", "v0.59.1", "DMA.FREE.L", "PTO"):
+        for literal in ("1230", "532", "193", "77", "119", "v0.59.1", "DMA.FREE.L", "PTO"):
             self.assertIn(literal, html)
         self.assertIn("Tile VEC", html)
         self.assertNotIn("V.SH.BRG", html)
