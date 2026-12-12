@@ -7230,6 +7230,7 @@ function exec_dma_free_l(SrcL : bits(5)) -> unit = {
 
 function rmw32_add(a : bits(32), b : bits(32)) -> bits(32) = { a + b }
 function rmw32_and(a : bits(32), b : bits(32)) -> bits(32) = { a & b }
+function rmw32_clr(a : bits(32), b : bits(32)) -> bits(32) = { a & not_vec(b) }
 function rmw32_or(a : bits(32), b : bits(32)) -> bits(32) = { a | b }
 function rmw32_xor(a : bits(32), b : bits(32)) -> bits(32) = { xor_vec(a, b) }
 
@@ -7240,6 +7241,7 @@ function rmw32_umin(a : bits(32), b : bits(32)) -> bits(32) = { if (unsigned(a) 
 
 function rmw64_add(a : bits(64), b : bits(64)) -> bits(64) = { a + b }
 function rmw64_and(a : bits(64), b : bits(64)) -> bits(64) = { a & b }
+function rmw64_clr(a : bits(64), b : bits(64)) -> bits(64) = { a & not_vec(b) }
 function rmw64_or(a : bits(64), b : bits(64)) -> bits(64) = { a | b }
 function rmw64_xor(a : bits(64), b : bits(64)) -> bits(64) = { xor_vec(a, b) }
 
@@ -7270,6 +7272,15 @@ function exec_lw_and(RegDst : bits(5), SrcL : bits(5), SrcR : bits(5), aq : bits
   let old : bits(32) = mem_load32_le(ea);
   let b : bits(32) = read_reg5(SrcR)[31..0];
   mem_store32_le(ea, rmw32_and(old, b));
+  write_regdst(RegDst, sext32_from32(old))
+}
+
+function exec_lw_clr(RegDst : bits(5), SrcL : bits(5), SrcR : bits(5), aq : bits(1), far : bits(1), rl : bits(1)) -> unit = {
+  let _ = aq; let _ = far; let _ = rl;
+  let ea = read_reg5(SrcL);
+  let old : bits(32) = mem_load32_le(ea);
+  let b : bits(32) = read_reg5(SrcR)[31..0];
+  mem_store32_le(ea, rmw32_clr(old, b));
   write_regdst(RegDst, sext32_from32(old))
 }
 
@@ -7345,6 +7356,15 @@ function exec_ld_and(RegDst : bits(5), SrcL : bits(5), SrcR : bits(5), aq : bits
   write_regdst(RegDst, old)
 }
 
+function exec_ld_clr(RegDst : bits(5), SrcL : bits(5), SrcR : bits(5), aq : bits(1), far : bits(1), rl : bits(1)) -> unit = {
+  let _ = aq; let _ = far; let _ = rl;
+  let ea = read_reg5(SrcL);
+  let old : bits(64) = mem_load64_le(ea);
+  let b : bits(64) = read_reg5(SrcR);
+  mem_store64_le(ea, rmw64_clr(old, b));
+  write_regdst(RegDst, old)
+}
+
 function exec_ld_or(RegDst : bits(5), SrcL : bits(5), SrcR : bits(5), aq : bits(1), far : bits(1), rl : bits(1)) -> unit = {
   let _ = aq; let _ = far; let _ = rl;
   let ea = read_reg5(SrcL);
@@ -7417,6 +7437,15 @@ function exec_sw_and(SrcL : bits(5), SrcR : bits(5), rl : bits(1)) -> unit = {
   ()
 }
 
+function exec_sw_clr(SrcL : bits(5), SrcR : bits(5), rl : bits(1)) -> unit = {
+  let _ = rl;
+  let ea = read_reg5(SrcL);
+  let old : bits(32) = mem_load32_le(ea);
+  let b : bits(32) = read_reg5(SrcR)[31..0];
+  mem_store32_le(ea, rmw32_clr(old, b));
+  ()
+}
+
 function exec_sw_or(SrcL : bits(5), SrcR : bits(5), rl : bits(1)) -> unit = {
   let _ = rl;
   let ea = read_reg5(SrcL);
@@ -7486,6 +7515,15 @@ function exec_sd_and(SrcL : bits(5), SrcR : bits(5), rl : bits(1)) -> unit = {
   let old : bits(64) = mem_load64_le(ea);
   let b : bits(64) = read_reg5(SrcR);
   mem_store64_le(ea, rmw64_and(old, b));
+  ()
+}
+
+function exec_sd_clr(SrcL : bits(5), SrcR : bits(5), rl : bits(1)) -> unit = {
+  let _ = rl;
+  let ea = read_reg5(SrcL);
+  let old : bits(64) = mem_load64_le(ea);
+  let b : bits(64) = read_reg5(SrcR);
+  mem_store64_le(ea, rmw64_clr(old, b));
   ()
 }
 

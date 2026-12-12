@@ -45,7 +45,7 @@ class LinxISAV0592SailExportTest(unittest.TestCase):
             )
             self.assertIn("model/decode/decode.sail", package["files"])
 
-    def test_catalog_status_does_not_change_decode_or_dispatch(self):
+    def test_catalog_changes_are_reflected_in_decode(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "v0592"
             baseline = Path(directory) / "v0591"
@@ -57,9 +57,11 @@ class LinxISAV0592SailExportTest(unittest.TestCase):
             baseline_decode = (baseline / "model/decode/decode.sail").read_text(
                 encoding="utf-8"
             )
-            self.assertEqual(
-                current_decode.splitlines()[2:], baseline_decode.splitlines()[2:]
-            )
+            self.assertNotEqual(current_decode, baseline_decode)
+            for mnemonic in ("exec_lw_clr", "exec_ld_clr", "exec_sw_clr", "exec_sd_clr"):
+                self.assertIn(mnemonic, current_decode)
+            self.assertNotIn("exec_lw_and(", current_decode)
+            self.assertNotIn("exec_lr_b(", current_decode)
             entry = (output / "model/linxisa_v0592.sail").read_text(encoding="utf-8")
             self.assertIn('$include "execute/v0591_candidate_dispatch.sail"', entry)
 
