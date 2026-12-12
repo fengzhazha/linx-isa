@@ -215,6 +215,15 @@ def build() -> dict[str, Any]:
         if item.get("mnemonic") == "B.HINT"
     )
     document["instructions"].insert(hint_index + 1, hint)
+    document["field_definitions"]["fields"].setdefault(
+        "simm16",
+        {
+            "namespace": "immediate",
+            "scale": 1,
+            "signed": True,
+            "widths": [16],
+        },
+    )
 
     instructions = document["instructions"]
     form_counts = {

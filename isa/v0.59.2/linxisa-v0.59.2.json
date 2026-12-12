@@ -317833,6 +317833,14 @@
           2
         ],
         "signed": false
+      },
+      "simm16": {
+        "namespace": "immediate",
+        "scale": 1,
+        "signed": true,
+        "widths": [
+          16
+        ]
       }
     },
     "notes": [
