@@ -17,7 +17,6 @@ from typing import Any, Mapping
 try:
     from manual_tag import (
         REPO_ROOT,
-        REVIEWED_COMMIT,
         tagged_bytes,
         tagged_json,
         verified_tag_commit,
@@ -25,7 +24,6 @@ try:
 except ModuleNotFoundError:
     from tools.isa.manual_tag import (
         REPO_ROOT,
-        REVIEWED_COMMIT,
         tagged_bytes,
         tagged_json,
         verified_tag_commit,
@@ -91,10 +89,30 @@ class AuthoredArticle:
     current_view: tuple[str, ...]
 
 
+_CATALOG_PATH = "isa/v0.59/linxisa-v0.59.json"
+
+
+def set_catalog_path(path: str) -> None:
+    """Select the catalog and reviewed commit cache for the current build."""
+    global _CATALOG_PATH
+    _CATALOG_PATH = path
+    for cached in (
+        _catalog_rows,
+        _by_mnemonic,
+        _path_by_stem,
+        _support_path_by_stem,
+        _article_for_mnemonic,
+        _tile_path_by_stem,
+        _tile_ops,
+        authored_tile,
+    ):
+        cached.cache_clear()
+
+
 def _paths() -> tuple[str, ...]:
     verified_tag_commit()
     result = subprocess.run(
-        ["git", "ls-tree", "-r", "--name-only", "--full-tree", REVIEWED_COMMIT, ROOT],
+        ["git", "ls-tree", "-r", "--name-only", "--full-tree", verified_tag_commit(), ROOT],
         cwd=REPO_ROOT,
         check=True,
         capture_output=True,
@@ -110,7 +128,7 @@ def _paths() -> tuple[str, ...]:
 
 def _tree_paths(root: str) -> tuple[str, ...]:
     result = subprocess.run(
-        ["git", "ls-tree", "-r", "--name-only", "--full-tree", REVIEWED_COMMIT, root],
+        ["git", "ls-tree", "-r", "--name-only", "--full-tree", verified_tag_commit(), root],
         cwd=REPO_ROOT,
         check=True,
         capture_output=True,
@@ -215,7 +233,7 @@ def _operand_is_current(name: str, fields: set[str]) -> bool:
 def _catalog_rows() -> tuple[dict[str, Any], ...]:
     return tuple(
         row
-        for row in tagged_json("isa/v0.59/linxisa-v0.59.json")["instructions"]
+        for row in tagged_json(_CATALOG_PATH)["instructions"]
         if not row.get("pto_scope")
     )
 
@@ -416,7 +434,7 @@ def _article_for_mnemonic(mnemonic: str, row_id: str) -> AuthoredArticle | None:
     return AuthoredArticle(
         source_family="instruction",
         source_path=path,
-        source_url=f"https://github.com/LinxISA/linx-isa/blob/{REVIEWED_COMMIT}/{path}",
+        source_url=f"https://github.com/LinxISA/linx-isa/blob/{verified_tag_commit()}/{path}",
         title=title,
         sections=sections,
         intro=_plain_intro(sections, markdown),
@@ -503,7 +521,7 @@ def authored_tile(name: str) -> AuthoredArticle | None:
     return AuthoredArticle(
         source_family="tileblock",
         source_path=path,
-        source_url=f"https://github.com/LinxISA/linx-isa/blob/{REVIEWED_COMMIT}/{path}",
+        source_url=f"https://github.com/LinxISA/linx-isa/blob/{verified_tag_commit()}/{path}",
         title=title,
         sections=sections,
         intro=_plain_intro(sections, markdown),
@@ -589,6 +607,7 @@ __all__ = [
     "authored_for",
     "authored_tile",
     "coverage_report",
+    "set_catalog_path",
     "source_inventory",
     "tile_source_inventory",
 ]

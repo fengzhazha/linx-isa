@@ -16,11 +16,11 @@ import xml.etree.ElementTree as ET
 
 from gen_encoding_svg import _build_parts, _svg_for_parts
 from manual_tag import (
-    REVIEWED_COMMIT,
     RELEASE_TAG,
     REPO_ROOT,
     tagged_bytes,
     tagged_json,
+    verified_tag_commit,
 )
 
 
@@ -185,7 +185,7 @@ def _legacy_json_paths() -> dict[str, list[str]]:
             "ls-tree",
             "-r",
             "--name-only",
-            REVIEWED_COMMIT,
+            verified_tag_commit(),
             "--",
             LEGACY_JSON_ROOT,
         ],
@@ -244,8 +244,10 @@ def _legacy_asset(row: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
-def _tagged_catalog_rows() -> dict[str, dict[str, Any]]:
-    return {str(row["id"]): row for row in tagged_json(CATALOG_PATH)["instructions"]}
+def _tagged_catalog_rows(catalog_path: str) -> dict[str, dict[str, Any]]:
+    return {
+        str(row["id"]): row for row in tagged_json(catalog_path)["instructions"]
+    }
 
 
 def _validate_row(row: dict[str, Any], tagged: dict[str, Any]) -> None:
@@ -270,17 +272,22 @@ def _generated_part(row: dict[str, Any], part_index: int) -> bytes:
     return svg.encode("utf-8")
 
 
+def reset_caches() -> None:
+    _legacy_json_paths.cache_clear()
+
+
 def make_diagrams(
     catalog: dict[str, Any],
     *,
     selected_rows=None,
     release_tag=RELEASE_TAG,
-    source_commit=REVIEWED_COMMIT,
+    source_commit=None,
     catalog_path=CATALOG_PATH,
     catalog_sha256=None,
 ) -> tuple[dict[str, str], dict[str, bytes], dict[str, Any]]:
     """Return per-form HTML, offline SVG assets, and a tag-bound audit."""
-    tagged_rows = _tagged_catalog_rows()
+    source_commit = source_commit or verified_tag_commit()
+    tagged_rows = _tagged_catalog_rows(catalog_path)
     rows = list(catalog.get("instructions", []))
     if {str(row.get("id")) for row in rows} != set(tagged_rows):
         raise ValueError("catalog form inventory differs from reviewed release tag")
@@ -290,7 +297,7 @@ def make_diagrams(
     source_counts: Counter[str] = Counter()
     if selected_rows is not None:
         rows = selected_rows
-    catalog_sha256 = catalog_sha256 or _sha(tagged_bytes(CATALOG_PATH))
+    catalog_sha256 = catalog_sha256 or _sha(tagged_bytes(catalog_path))
     for row in rows:
         form_id = str(row["id"])
         _validate_row(row, tagged_rows[form_id])

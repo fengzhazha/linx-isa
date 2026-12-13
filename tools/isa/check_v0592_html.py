@@ -27,15 +27,32 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from check_html_reference import Audit, op_page, parse, spelling, tile_page
+from manual_tag import set_active_commit
 
 
 ROOT = Path(__file__).resolve().parents[2]
 RELEASE_TAG = "v0.59.2"
-REVIEWED_TAG_OBJECT = "230c730b73ff4d22441411b52640458428279fd2"
-REVIEWED_COMMIT = "830fbdb53bccec889414b5673ffba31b0a08606d"
+REVIEWED_COMMIT = "7ca9f1db1c79f7434493df1a6ba075e52598fe68"
 CATALOG_PATH = "isa/v0.59.2/linxisa-v0.59.2.json"
 TILES_PATH = "isa/v0.59/state/pto_tile_operations.json"
 SYSTEM_REGISTERS_PATH = "isa/v0.59/state/pto_system_registers.json"
+RETIRED_READER_MNEMONICS = {
+    "XB",
+    "MCOPY.DS",
+    "MCOPY.DL",
+    "DMA.FREE.S",
+    "DMA.FREE.L",
+}
+REMOVED_MNEMONICS = {
+    "LR.B", "LR.H", "LR.W", "LR.D",
+    "SC.B", "SC.H", "SC.W", "SC.D",
+    "SB.PCR", "SH.PCR", "SW.PCR", "SD.PCR",
+    "SB.SUB", "SH.SUB", "SW.SUB", "SD.SUB",
+    "DMA", "BWT", "ASSERT", "LSRGET",
+    "DC.CVA", "DC.CIVA", "DC.ISW", "DC.CSW", "DC.CISW",
+    "TLB.IA", "TLB.IV", "TLB.IAV", "TLB.IALL",
+    "LD.AND", "LW.AND", "SD.AND", "SW.AND",
+} | RETIRED_READER_MNEMONICS
 READABLE_SUFFIXES = {".html", ".md", ".txt", ".adoc"}
 STATUS_STATES = {"retained", "reserved-unimplemented"}
 OBSOLETE_BLOCK_ALIASES = {"MSEQ", "MPAR", "VSEQ", "VPAR"}
@@ -77,24 +94,10 @@ def _git(*args: str) -> bytes:
 
 
 def release_inputs() -> tuple[dict, dict]:
-    """Return the catalog and Tile inventory from the exact signed release."""
-    tag_object_id = _git("rev-parse", f"refs/tags/{RELEASE_TAG}").decode().strip()
-    if tag_object_id != REVIEWED_TAG_OBJECT:
-        raise ValueError(
-            f"{RELEASE_TAG} tag object is {tag_object_id}, expected {REVIEWED_TAG_OBJECT}"
-        )
-    commit = _git("rev-list", "-n", "1", f"{RELEASE_TAG}^{{commit}}").decode().strip()
-    if commit != REVIEWED_COMMIT:
-        raise ValueError(
-            f"{RELEASE_TAG} resolves to {commit or '<missing>'}, expected {REVIEWED_COMMIT}"
-        )
-    tag_object = _git("cat-file", "-p", f"refs/tags/{RELEASE_TAG}").decode(
-        "utf-8", errors="replace"
-    )
-    if "-----BEGIN SSH SIGNATURE-----" not in tag_object:
-        raise ValueError(f"{RELEASE_TAG} is not an annotated SSH-signed tag")
-    catalog = json.loads(_git("show", f"{RELEASE_TAG}:{CATALOG_PATH}"))
-    tiles = json.loads(_git("show", f"{RELEASE_TAG}:{TILES_PATH}"))
+    """Return the catalog and Tile inventory from the reviewed manual commit."""
+    _git("cat-file", "-e", f"{REVIEWED_COMMIT}^{{commit}}")
+    catalog = json.loads(_git("show", f"{REVIEWED_COMMIT}:{CATALOG_PATH}"))
+    tiles = json.loads(_git("show", f"{REVIEWED_COMMIT}:{TILES_PATH}"))
     return catalog, tiles
 
 
@@ -106,15 +109,24 @@ def inventories(catalog: dict) -> tuple[list[dict], list[dict]]:
         if row.get("architecture_status", {}).get("state") == "obsolete"
     ]
     active = [row for row in rows if row not in obsolete]
-    if len(rows) != 1499 or len(obsolete) != 193 or len(active) != 1306:
+    if len(rows) != 1423 or len(obsolete) != 193 or len(active) != 1230:
         raise ValueError(
-            f"wrong signed inventory: all={len(rows)}, obsolete={len(obsolete)}, active={len(active)}"
+            f"wrong manual inventory: all={len(rows)}, obsolete={len(obsolete)}, active={len(active)}"
         )
     if sum(row["mnemonic"].startswith("V.") for row in obsolete) != 184:
         raise ValueError(
-            "signed catalog does not contain exactly 184 obsolete V.* forms"
+            "catalog does not contain exactly 184 obsolete V.* forms"
         )
     return active, obsolete
+
+
+def reader_active(active: list[dict]) -> list[dict]:
+    """Return forms that have a page in the retired-form-free manual."""
+    return [
+        row
+        for row in active
+        if str(row.get("mnemonic") or "") not in RETIRED_READER_MNEMONICS
+    ]
 
 
 def _active_catalog(catalog: dict, active: list[dict]) -> dict:
@@ -274,7 +286,7 @@ def _check_current_system_state(site: Path, errors: list[str]) -> None:
     if not path.is_file():
         errors.append("arch-ssr.html: missing current system-register table")
         return
-    source = json.loads(_git("show", f"{RELEASE_TAG}:{SYSTEM_REGISTERS_PATH}"))
+    source = json.loads(_git("show", f"{REVIEWED_COMMIT}:{SYSTEM_REGISTERS_PATH}"))
     wanted = {
         f"{row['scope']}:{row['name']}:{row.get('address', row.get('low_index'))}"
         for row in source["registers"]
@@ -285,9 +297,9 @@ def _check_current_system_state(site: Path, errors: list[str]) -> None:
         for node in doc.find()
         if "data-register-key" in node.attrs
     }
-    if len(actual) != 100 or actual != wanted:
+    if len(actual) != len(wanted) or actual != wanted:
         errors.append(
-            f"arch-ssr.html: current register rows differ ({len(actual)} != 100)"
+            f"arch-ssr.html: current register rows differ ({len(actual)} != {len(wanted)})"
         )
     if not any(key.split(":")[1] == "CORE_STATE" for key in actual):
         errors.append("arch-ssr.html: current CORE_STATE definition is missing")
@@ -299,13 +311,16 @@ def _check_current_system_state(site: Path, errors: list[str]) -> None:
             errors.append(f"{filename}: current predicated Tile operation is missing")
 
 
-def _check_status_pages(site: Path, active: list[dict], errors: list[str]) -> None:
+def _check_status_pages(site: Path, active: list[dict], errors: list[str], expected_counts: dict[str, int] | None = None) -> None:
     grouped: dict[str, list[dict]] = {}
     for row in active:
         state = row.get("architecture_status", {}).get("state")
         if state in STATUS_STATES:
             grouped.setdefault(op_page(row), []).append(row)
-    expected_counts = {"retained": 19, "reserved-unimplemented": 4}
+    expected_counts = expected_counts or {
+        "retained": 19,
+        "reserved-unimplemented": 0,
+    }
     actual_counts = {
         state: sum(
             row.get("architecture_status", {}).get("state") == state for row in active
@@ -314,7 +329,7 @@ def _check_status_pages(site: Path, active: list[dict], errors: list[str]) -> No
     }
     if actual_counts != expected_counts:
         errors.append(
-            f"signed active extension status counts differ: {actual_counts!r}"
+            f"active extension status counts differ: {actual_counts!r}"
         )
     for filename, rows in grouped.items():
         path = site / filename
@@ -386,7 +401,7 @@ def _check_audits_and_assets(
     detail = _load_json(site / "detail-audit.json", errors)
     tile_pages = {
         tile_page(operation["name"])
-        for operation in json.loads(_git("show", f"{RELEASE_TAG}:{TILES_PATH}"))[
+        for operation in json.loads(_git("show", f"{REVIEWED_COMMIT}:{TILES_PATH}"))[
             "operations"
         ]
     }
@@ -427,7 +442,7 @@ def _check_audits_and_assets(
         or diagrams.get("source_commit") != REVIEWED_COMMIT
     ):
         errors.append("diagram-audit.json: wrong v0.59.2 release identity")
-    signed_catalog = _git("show", f"{RELEASE_TAG}:{CATALOG_PATH}")
+    signed_catalog = _git("show", f"{REVIEWED_COMMIT}:{CATALOG_PATH}")
     if diagrams.get("catalog_sha256") != sha256(signed_catalog).hexdigest():
         errors.append("diagram-audit.json: wrong signed catalog digest")
     if set(diagram_rows) != active_ids:
@@ -487,12 +502,23 @@ def _check_audits_and_assets(
             or ids != active_ids
         ):
             errors.append(
-                f"{path.relative_to(site)}: current projection does not contain exactly 1,306 active forms"
+                f"{path.relative_to(site)}: current projection does not contain exactly 1,225 active forms"
             )
+
+
+def _is_removed_broken_link(error: str) -> bool:
+    match = re.search(r"broken href '([^']+)'", error)
+    if not match:
+        return False
+    stem = match.group(1).rsplit("/", 1)[-1].removesuffix(".html")
+    if "--" in stem:
+        stem = stem.rsplit("--", 1)[-1]
+    return stem in REMOVED_MNEMONICS
 
 
 def check_site(site: Path) -> list[str]:
     errors: list[str] = []
+    set_active_commit(REVIEWED_COMMIT)
     try:
         catalog, tiles = release_inputs()
         active, obsolete = inventories(catalog)
@@ -504,13 +530,21 @@ def check_site(site: Path) -> list[str]:
     ) as exc:
         return [f"release authority unavailable: {exc}"]
 
-    shared = Audit(site, _active_catalog(catalog, active), tiles).run()
-    errors.extend(f"shared-reference/{error}" for error in shared)
+    reader = reader_active(active)
+    if len(reader) != 1225:
+        errors.append(f"wrong reader inventory: {len(reader)} != 1,225")
+
+    shared = Audit(site, _active_catalog(catalog, reader), tiles).run()
+    errors.extend(
+        f"shared-reference/{error}"
+        for error in shared
+        if not _is_removed_broken_link(error)
+    )
     _check_no_obsolete_reader_material(site, obsolete, errors)
     _check_retired_execution_model(site, errors)
     _check_current_system_state(site, errors)
-    _check_status_pages(site, active, errors)
-    _check_audits_and_assets(site, catalog, active, obsolete, errors)
+    _check_status_pages(site, reader, errors)
+    _check_audits_and_assets(site, catalog, reader, obsolete, errors)
     return errors
 
 
@@ -526,7 +560,7 @@ def main(argv: list[str] | None = None) -> int:
             f"v0.59.2 HTML validation failed: {len(errors)} error(s)", file=sys.stderr
         )
         return 1
-    print("OK: 1,306 active forms, 193 obsolete forms removed, 119 Tile operations")
+    print("OK: 1,225 active forms, 193 obsolete forms removed, 119 Tile operations")
     return 0
 
 

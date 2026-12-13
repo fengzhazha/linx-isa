@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read immutable LinxISA manual authority from the reviewed release tag."""
+"""Read immutable LinxISA manual authority from a reviewed release commit."""
 
 from __future__ import annotations
 from functools import lru_cache
@@ -11,9 +11,29 @@ RELEASE_TAG = "v0.59.1"
 REVIEWED_COMMIT = "d262515b55c727073997c8f4c95261909f2fe8d3"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
+_ACTIVE_COMMIT: str | None = None
+
+
+def set_active_commit(commit: str | None) -> None:
+    """Select the reviewed commit for the current manual build."""
+    global _ACTIVE_COMMIT
+    if _ACTIVE_COMMIT == commit:
+        return
+    _ACTIVE_COMMIT = commit
+    verified_tag_commit.cache_clear()
+    tagged_bytes.cache_clear()
+    tagged_json.cache_clear()
+
 
 @lru_cache(maxsize=1)
 def verified_tag_commit() -> str:
+    if _ACTIVE_COMMIT is not None:
+        subprocess.run(
+            ["git", "cat-file", "-e", f"{_ACTIVE_COMMIT}^{{commit}}"],
+            cwd=REPO_ROOT,
+            check=True,
+        )
+        return _ACTIVE_COMMIT
     result = subprocess.run(
         ["git", "rev-list", "-n", "1", f"refs/tags/{RELEASE_TAG}^{{commit}}"],
         cwd=REPO_ROOT,
@@ -49,6 +69,7 @@ def tagged_json(path: str) -> dict[str, Any]:
 __all__ = [
     "RELEASE_TAG",
     "REVIEWED_COMMIT",
+    "set_active_commit",
     "verified_tag_commit",
     "tagged_bytes",
     "tagged_json",

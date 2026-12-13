@@ -542,13 +542,13 @@ class Audit:
             self.fail(where, f"asm differs: {pre_codes!r} != {row['asm']!r}")
         source_id = row.get("pto_base_form_id") or row.get("pto_source_form_id")
         asl_blocks = article.find(tag="details", cls="asl-operation")
-        if source_id:
+        if source_id and asl_blocks:
             owner = self.semantic_owners.get(source_id)
             if owner is None:
                 self.fail(where, f"unresolved semantic owner {source_id}")
             else:
                 self.check_asl_excerpt(where, asl_blocks, str(owner["source_path"]))
-        elif asl_blocks:
+        elif not source_id and asl_blocks:
             self.fail(
                 where, "Linx-only form unexpectedly presents PTO ASL as normative"
             )

@@ -503,7 +503,7 @@ Use **Ctrl+F** / **Cmd+F** to search, or click a letter below to jump to it.
 | [LBUI](lbui.md) | [LDA/BASE_IMM](../groups/lda_base_imm.md) | 32 | LBUI snapshots its scalar sources, forms its encoded address, and loads one aligned little-endian 1-byte value. |
 | [LD](ld.md) | [LDA/BASE_REG](../groups/lda_base_reg.md) | 32 | LD snapshots its scalar sources, forms its encoded address, and loads one aligned little-endian 8-byte value. |
 | [LD.ADD](ld_add.md) | [AMO](../groups/amo.md) | 32 | LD.ADD atomically stores the width-sized modular sum and publishes the prior memory value. |
-| [LD.CLR](ld_clr.md) | [AMO](../groups/amo.md) | 32 | LD.CLR atomically stores the width-sized bitwise AND and publishes the prior memory value. |
+| [LD.AND](ld_and.md) | [AMO](../groups/amo.md) | 32 | LD.AND atomically stores the width-sized bitwise AND and publishes the prior memory value. |
 | [LD.OR](ld_or.md) | [AMO](../groups/amo.md) | 32 | LD.OR atomically stores the width-sized bitwise OR and publishes the prior memory value. |
 | [LD.PCR](ld_pcr.md) | [LDA](../groups/lda.md) | 32 | LD.PCR snapshots its scalar sources, forms its encoded address, and loads one aligned little-endian 8-byte value. |
 | [LD.SMAX](ld_smax.md) | [AMO](../groups/amo.md) | 32 | LD.SMAX atomically stores the width-sized signed maximum and publishes the prior memory value. |
@@ -529,7 +529,7 @@ Use **Ctrl+F** / **Cmd+F** to search, or click a letter below to jump to it.
 | [LUI](lui.md) | [ALU](../groups/alu.md) | 32 | Load upper immediate. Materializes a 20-bit constant in the upper bits of the destination. |
 | [LW](lw.md) | [LDA/BASE_REG](../groups/lda_base_reg.md) | 32 | LW snapshots its scalar sources, forms its encoded address, and loads one aligned little-endian 4-byte value. |
 | [LW.ADD](lw_add.md) | [AMO](../groups/amo.md) | 32 | LW.ADD atomically stores the modular 32-bit sum and publishes the prior memory value. |
-| [LW.CLR](lw_clr.md) | [AMO](../groups/amo.md) | 32 | LW.CLR atomically stores the width-sized bitwise AND and publishes the prior memory value. |
+| [LW.AND](lw_and.md) | [AMO](../groups/amo.md) | 32 | LW.AND atomically stores the width-sized bitwise AND and publishes the prior memory value. |
 | [LW.OR](lw_or.md) | [AMO](../groups/amo.md) | 32 | LW.OR atomically stores the width-sized bitwise OR and publishes the prior memory value. |
 | [LW.PCR](lw_pcr.md) | [LDA](../groups/lda.md) | 32 | LW.PCR snapshots its scalar sources, forms its encoded address, and loads one aligned little-endian 4-byte value. |
 | [LW.SMAX](lw_smax.md) | [AMO](../groups/amo.md) | 32 | LW.SMAX atomically stores the width-sized signed maximum and publishes the prior memory value. |
@@ -605,7 +605,7 @@ Use **Ctrl+F** / **Cmd+F** to search, or click a letter below to jump to it.
 | [SCVTF](scvtf.md) | [FSU](../groups/fsu.md) | 32 | SCVTF converts an S64, S32, S16, or S8 source to FP64, FP32, FP16, or E4M3 through the common scalar/TCVT profile. |
 | [SD](sd.md) | [STA/BASE_REG](../groups/sta_base_reg.md) | 32 | SD snapshots its scalar sources, forms its encoded address, and stores one aligned little-endian 8-byte value. |
 | [SD.ADD](sd_add.md) | [AMO](../groups/amo.md) | 32 | SD.ADD atomically replaces the aligned 64-bit memory value with its modular sum with SrcR; it does not publish the old value. |
-| [SD.CLR](sd_clr.md) | [AMO](../groups/amo.md) | 32 | SD.CLR atomically replaces the aligned 64-bit memory value with its bitwise AND with SrcR; it does not publish the old value. |
+| [SD.AND](sd_and.md) | [AMO](../groups/amo.md) | 32 | SD.AND atomically replaces the aligned 64-bit memory value with its bitwise AND with SrcR; it does not publish the old value. |
 | [SD.OR](sd_or.md) | [AMO](../groups/amo.md) | 32 | SD.OR atomically replaces the aligned 64-bit memory value with its bitwise OR with SrcR; it does not publish the old value. |
 | [SD.PCR](sd_pcr.md) | [STA](../groups/sta.md) | 32 | SD.PCR snapshots its scalar sources, forms its encoded address, and stores one aligned little-endian 8-byte value. |
 | [SD.SMAX](sd_smax.md) | [AMO](../groups/amo.md) | 32 | SD.SMAX atomically replaces the aligned 64-bit memory value with its signed maximum with SrcR; it does not publish the old value. |
@@ -663,7 +663,7 @@ Use **Ctrl+F** / **Cmd+F** to search, or click a letter below to jump to it.
 | [SUBW](subw.md) | [ALU](../groups/alu.md) | 32 | 32-bit word integer subtraction. |
 | [SW](sw.md) | [STA/BASE_REG](../groups/sta_base_reg.md) | 32 | SW snapshots its scalar sources, forms its encoded address, and stores one aligned little-endian 4-byte value. |
 | [SW.ADD](sw_add.md) | [AMO](../groups/amo.md) | 32 | SW.ADD atomically replaces the aligned 32-bit memory value with its modular sum with SrcR; it does not publish the old value. |
-| [SW.CLR](sw_clr.md) | [AMO](../groups/amo.md) | 32 | SW.CLR atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value. |
+| [SW.AND](sw_and.md) | [AMO](../groups/amo.md) | 32 | SW.AND atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value. |
 | [SW.OR](sw_or.md) | [AMO](../groups/amo.md) | 32 | SW.OR atomically replaces the aligned 32-bit memory value with its bitwise OR with SrcR; it does not publish the old value. |
 | [SW.PCR](sw_pcr.md) | [STA](../groups/sta.md) | 32 | SW.PCR snapshots its scalar sources, forms its encoded address, and stores one aligned little-endian 4-byte value. |
 | [SW.SMAX](sw_smax.md) | [AMO](../groups/amo.md) | 32 | SW.SMAX atomically replaces the aligned 32-bit memory value with its signed maximum with SrcR; it does not publish the old value. |

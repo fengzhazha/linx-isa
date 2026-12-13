@@ -91,7 +91,7 @@ class ManualSemanticsTest(unittest.TestCase):
                 / "docs/architecture/isa-manual/reference/data/manual-semantics-zh.json"
             ).read_text(encoding="utf-8")
         )["forms"]
-        self.assertEqual(len(chinese), 578)
+        self.assertEqual(len(chinese), 583)
         for form_id, record in chinese.items():
             for role in (
                 "purpose",

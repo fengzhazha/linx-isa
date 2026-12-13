@@ -8,7 +8,16 @@ from html import escape
 import re
 import subprocess
 from manual_markdown import MarkdownFragment, render_article
-from manual_tag import REPO_ROOT, REVIEWED_COMMIT, tagged_bytes, tagged_json
+from manual_tag import REPO_ROOT, tagged_bytes, tagged_json, verified_tag_commit
+from manual_0592_overrides import EXCLUDED_ARCH_SOURCES
+
+_APPLY_0592_OVERRIDES = False
+
+
+def set_apply_0592_overrides(enabled: bool) -> None:
+    global _APPLY_0592_OVERRIDES
+    _APPLY_0592_OVERRIDES = enabled
+    _tagged_paths.cache_clear()
 
 
 @dataclass(frozen=True)
@@ -377,7 +386,7 @@ def _slug_route(key: str) -> str:
 @lru_cache(maxsize=None)
 def _tagged_paths(prefix: str) -> tuple[str, ...]:
     out = subprocess.check_output(
-        ["git", "ls-tree", "-r", "--name-only", REVIEWED_COMMIT, prefix],
+        ["git", "ls-tree", "-r", "--name-only", verified_tag_commit(), prefix],
         cwd=REPO_ROOT,
         text=True,
     )
@@ -483,6 +492,8 @@ def architecture_pages() -> tuple[ArchitecturePage, ...]:
             )
         )
     pages.extend(_extra_pages({page.source_path for page in pages if page.source_path}))
+    if _APPLY_0592_OVERRIDES:
+        pages = [p for p in pages if p.source_path not in EXCLUDED_ARCH_SOURCES]
     if len({page.route for page in pages}) != len(pages):
         raise ValueError(
             "architecture chapter and collection route names must be disjoint"

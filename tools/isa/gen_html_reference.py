@@ -52,11 +52,21 @@ from manual_reader_site import ArticleLibrary, authored_synopsis
 from manual_navigation import BY_KEY, cat_file, category_links, index_pages
 from manual_diagrams import make_diagrams
 import manual_v0592_edition as edition592
+import manual_architecture
+import manual_authored
+import manual_diagrams
+import manual_tag
 from manual_active_articles import (
     active_markdown,
     active_rows,
     obsolete_mnemonics,
     obsolete_mentions,
+)
+from manual_0592_overrides import (
+    display_key,
+    hl_scope_html,
+    is_removed,
+    is_removed_support,
 )
 
 
@@ -390,6 +400,10 @@ def build(release=TAG):
     commit = edition592.verified_commit() if active else verified_tag_commit()
     read = edition592.read if active else tagged_bytes
     catalog_path = edition592.CATALOG if active else CATALOG
+    manual_tag.set_active_commit(commit)
+    manual_authored.set_catalog_path(catalog_path)
+    manual_architecture.set_apply_0592_overrides(active)
+    manual_diagrams.reset_caches()
     paths = (
         catalog_path,
         TILES,
@@ -419,6 +433,12 @@ def build(release=TAG):
     if discrepancies:
         raise ValueError("catalog audit failed: " + "\n".join(discrepancies))
     rows = active_rows(catalog) if active else catalog["instructions"]
+    if active:
+        rows = [r for r in rows if not is_removed(r["mnemonic"])]
+        rows = [
+            {**r, "uop_big_kind": display_key(r["mnemonic"], r["uop_big_kind"])}
+            for r in rows
+        ]
     active_keys = {r["uop_big_kind"] for r in rows} if active else None
     forms = unique_names(rows)
     diagram_html, diagram_assets, diagram_audit = make_diagrams(
@@ -739,6 +759,10 @@ def build(release=TAG):
                 )
                 + "</p>"
             )
+        if active:
+            note = hl_scope_html(name)
+            if note:
+                body = note + body
         bodies[url] = (name, body)
     commands = json.loads(inputs[paths[5]])["forms"]
     carrier_form = next(f for f in commands if f["mnemonic"] == "BSTART.TEPL")
@@ -888,6 +912,8 @@ def build(release=TAG):
         for name, (title, body) in bodies.items()
     }
     for path, fragment in library.support.items():
+        if active and is_removed_support(path):
+            continue
         files[path] = page(
             "中文站参考资料",
             '<div class="authored-reader">' + fragment + "</div>",

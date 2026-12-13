@@ -182,6 +182,7 @@ def scoped_summary_zh(source: dict[str, Any], base: dict[str, Any]) -> str:
                 "ADD": "加法",
                 "SUB": "减法",
                 "AND": "按位与",
+                "CLR": "按位清除",
                 "OR": "按位或",
                 "XOR": "按位异或",
                 "SMAX": "有符号最大值",

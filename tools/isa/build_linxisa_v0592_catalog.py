@@ -224,6 +224,9 @@ def build() -> dict[str, Any]:
             "widths": [16],
         },
     )
+    fields = document["field_definitions"]["fields"]
+    fields.setdefault("LSR_ID", {})["documented_only"] = True
+    fields["simm"]["widths"] = [12, 17, 25, 29]
 
     instructions = document["instructions"]
     form_counts = {

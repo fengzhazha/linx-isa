@@ -9,7 +9,7 @@ The atomic instructions in the system block currently mainly include the followi
 LOAD.OP class instructions read a 32- or 64-bit value from the memory location specified by the left source register SrcL and write it into the destination register. Then perform corresponding operations (such as addition, bitwise AND, etc.) between this read value and the value of the right source register SrcR. The calculation results are stored in the memory specified by the SrcL register, and these steps are guaranteed to be atomic.| Microinstructions | Assembly format | Description |
 |--------------|-------------------------------------------------|----------------|
 | LW.ADD | lw.add<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd} | **Add** memory words are written back and the original memory words are output |
-| LW.CLR | lw.clr<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd} | ** and ** memory words are written back and the original memory words are output |
+| LW.AND | lw.and<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd} | ** and ** memory words are written back and the original memory words are output |
 | LW.OR | lw.or<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd} | ** or ** memory words are written back and the original memory words are output |
 | LW.
 | LW.SMAX | lw.smax<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd} | Memory word comparison **signed maximum** write back, output the original memory word |
@@ -17,7 +17,7 @@ LOAD.OP class instructions read a 32- or 64-bit value from the memory location s
 | LW.SMIN | lw.smin<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd} | Memory word comparison **Signed Minimum** Write back, output the original memory word |
 | LW.UMIN | lw.umin<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd} | Memory word comparison** unsigned minimum value** written back, output the original memory word |
 | LD.ADD | ld.add<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd} | **Add** memory double word write back, output the original memory double word |
-| LD.CLR | ld.clr<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd} | ** and ** memory double words are written back and the original memory double words are output |
+| LD.AND | ld.and<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd} | ** and ** memory double words are written back and the original memory double words are output |
 | LD.OR | ld.or<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd} | ** or ** memory double word write back, output the original memory double word |
 | LD.
 | LD.SMAX | ld.smax<{.aq,.rl,.aqrl}> [SrcL], SrcR, ->{t, u, Rd} | Memory double word comparison** signed maximum value** write back, output the original memory double word |
@@ -33,7 +33,7 @@ LOAD.OP class atomic instructions can add additional memory access sequence rest
 The STORE.OP class instructions have the same basic functions as the LOAD.OP class instructions, except that there is no destination register and the unmodified value at the specified memory location will not be returned.| Microinstructions | Assembly format | Description |
 |--------------|-------------------------------------------------|----------------|
 | SW.ADD | sw.add<{.rl}> [SrcL], SrcR | **Add** memory word write back |
-| SW.CLR | sw.clr<{.rl}> [SrcL], SrcR | ** and ** memory word write back |
+| SW.AND | sw.and<{.rl}> [SrcL], SrcR | ** and ** memory word write back |
 | SW.OR | sw.or<{.rl}> [SrcL], SrcR | ** or ** memory word write back |
 | SW.XOR | sw.xor<{.rl}> [SrcL], SrcR | **XOR** memory word write back |
 | SW.SMAX | sw.smax<{.rl}> [SrcL], SrcR | Memory word comparison **Signed Maximum** Writeback |
@@ -41,7 +41,7 @@ The STORE.OP class instructions have the same basic functions as the LOAD.OP cla
 | SW.SMIN | sw.smin<{.rl}> [SrcL], SrcR | Memory word comparison **Signed Minimum** Writeback |
 | SW.UMIN | sw.umin<{.rl}> [SrcL], SrcR | Memory word comparison ** unsigned minimum ** write back |
 | SD.ADD | sd.add<{.rl}> [SrcL], SrcR | **Add** memory double word write back |
-| SD.CLR | sd.clr<{.rl}> [SrcL], SrcR | ** and ** memory double word write back |
+| SD.AND | sd.and<{.rl}> [SrcL], SrcR | ** and ** memory double word write back |
 | SD.OR | sd.or<{.rl}> [SrcL], SrcR | ** or ** memory double word write back |
 | SD.XOR | sd.xor<{.rl}> [SrcL], SrcR | **XOR** Memory double word write back |
 | SD.SMAX | sd.smax<{.rl}> [SrcL], SrcR | Memory double word comparison** signed maximum** write back |

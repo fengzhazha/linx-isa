@@ -43,7 +43,7 @@ class ManualNavigationTest(unittest.TestCase):
             for row in catalog["instructions"]
             if row.get("architecture_status", {}).get("state") != "obsolete"
         ]
-        self.assertEqual(len(active), 1306)
+        self.assertEqual(len(active), 1230)
         self.assertEqual(
             {row["uop_big_kind"] for row in active},
             {"ALU", "BBD", "BRU", "AGU", "AMO", "CMD", "FSU", "SYS"},

@@ -29,8 +29,8 @@ class V0592HTMLCheckTest(unittest.TestCase):
         cls.active, cls.obsolete = inventories(cls.catalog)
 
     def test_signed_release_inventory_is_exact(self):
-        self.assertEqual(len(self.catalog["instructions"]), 1499)
-        self.assertEqual(len(self.active), 1306)
+        self.assertEqual(len(self.catalog["instructions"]), 1423)
+        self.assertEqual(len(self.active), 1230)
         self.assertEqual(len(self.obsolete), 193)
         self.assertEqual(
             sum(row["mnemonic"].startswith("V.") for row in self.obsolete), 184
@@ -141,7 +141,12 @@ class V0592HTMLCheckTest(unittest.TestCase):
                     encoding="utf-8",
                 )
             errors: list[str] = []
-            _check_status_pages(site, self.active, errors)
+            _check_status_pages(
+                site,
+                self.active,
+                errors,
+                {"retained": 19, "reserved-unimplemented": 4},
+            )
             self.assertEqual(errors, [])
             reserved_page = next(
                 filename
@@ -152,7 +157,12 @@ class V0592HTMLCheckTest(unittest.TestCase):
                 '<section class="architecture-status" data-state="reserved-unimplemented">保留</section>',
                 encoding="utf-8",
             )
-            _check_status_pages(site, self.active, errors)
+            _check_status_pages(
+            site,
+            self.active,
+            errors,
+            {"retained": 19, "reserved-unimplemented": 4},
+        )
         self.assertTrue(
             any("reserved-unimplemented notice" in error for error in errors)
         )

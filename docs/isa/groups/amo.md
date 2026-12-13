@@ -28,7 +28,7 @@ Instructions in the **AMO** group of the LinxISA v0.58.7 catalog.
 | [HL.CASH](../instructions/hl_cash.md) | `hl.cash<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, SrcD, ->{t, u, Rd}` | 48 | — | HL.CASH atomically compares and conditionally replaces one halfword, then publishes the prior value. |
 | [HL.CASW](../instructions/hl_casw.md) | `hl.casw<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, SrcD, ->{t, u, Rd}` | 48 | — | HL.CASW atomically compares and conditionally replaces one word, then publishes the prior value. |
 | [LD.ADD](../instructions/ld_add.md) | `ld.add<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — | LD.ADD atomically stores the width-sized modular sum and publishes the prior memory value. |
-| [LD.CLR](../instructions/ld_clr.md) | `ld.clr<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — | LD.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value. |
+| [LD.AND](../instructions/ld_and.md) | `ld.and<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — | LD.AND atomically stores the width-sized bitwise AND and publishes the prior memory value. |
 | [LD.OR](../instructions/ld_or.md) | `ld.or<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — | LD.OR atomically stores the width-sized bitwise OR and publishes the prior memory value. |
 | [LD.SMAX](../instructions/ld_smax.md) | `ld.smax<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — | LD.SMAX atomically stores the width-sized signed maximum and publishes the prior memory value. |
 | [LD.SMIN](../instructions/ld_smin.md) | `ld.smin<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — | LD.SMIN atomically stores the width-sized signed minimum and publishes the prior memory value. |
@@ -40,7 +40,7 @@ Instructions in the **AMO** group of the LinxISA v0.58.7 catalog.
 | [LR.H](../instructions/lr_h.md) | `lr.h<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], {->t, ->u, ->Rd}` | 32 | — | LR.H loads one halfword, establishes a 64-byte-line reservation, and publishes the prior value. |
 | [LR.W](../instructions/lr_w.md) | `lr.w<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], {->t, ->u, ->Rd}` | 32 | — | LR.W loads one word, establishes a 64-byte-line reservation, and publishes the prior value. |
 | [LW.ADD](../instructions/lw_add.md) | `lw.add<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — | LW.ADD atomically stores the modular 32-bit sum and publishes the prior memory value. |
-| [LW.CLR](../instructions/lw_clr.md) | `lw.clr<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — | LW.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value. |
+| [LW.AND](../instructions/lw_and.md) | `lw.and<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — | LW.AND atomically stores the width-sized bitwise AND and publishes the prior memory value. |
 | [LW.OR](../instructions/lw_or.md) | `lw.or<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — | LW.OR atomically stores the width-sized bitwise OR and publishes the prior memory value. |
 | [LW.SMAX](../instructions/lw_smax.md) | `lw.smax<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — | LW.SMAX atomically stores the width-sized signed maximum and publishes the prior memory value. |
 | [LW.SMIN](../instructions/lw_smin.md) | `lw.smin<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — | LW.SMIN atomically stores the width-sized signed minimum and publishes the prior memory value. |
@@ -54,7 +54,7 @@ Instructions in the **AMO** group of the LinxISA v0.58.7 catalog.
 | [SC.H](../instructions/sc_h.md) | `sc.h<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> SrcL, [SrcR], {->t, ->u, ->Rd}` | 32 | — | SC.H conditionally stores one halfword when the local 64-byte-line reservation matches. |
 | [SC.W](../instructions/sc_w.md) | `sc.w<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> SrcL, [SrcR], {->t, ->u, ->Rd}` | 32 | — | SC.W conditionally stores one word when the local 64-byte-line reservation matches. |
 | [SD.ADD](../instructions/sd_add.md) | `sd.add<.{rl}> [SrcL], SrcR` | 32 | — | SD.ADD atomically replaces the aligned 64-bit memory value with its modular sum with SrcR; it does not publish the old value. |
-| [SD.CLR](../instructions/sd_clr.md) | `sd.clr<.{rl}> [SrcL], SrcR` | 32 | — | SD.CLR atomically replaces the aligned 64-bit memory value with its bitwise clear of SrcR; it does not publish the old value. |
+| [SD.AND](../instructions/sd_and.md) | `sd.and<.{rl}> [SrcL], SrcR` | 32 | — | SD.AND atomically replaces the aligned 64-bit memory value with its bitwise AND with SrcR; it does not publish the old value. |
 | [SD.OR](../instructions/sd_or.md) | `sd.or<.{rl}> [SrcL], SrcR` | 32 | — | SD.OR atomically replaces the aligned 64-bit memory value with its bitwise OR with SrcR; it does not publish the old value. |
 | [SD.SMAX](../instructions/sd_smax.md) | `sd.smax<.{rl}> [SrcL], SrcR` | 32 | — | SD.SMAX atomically replaces the aligned 64-bit memory value with its signed maximum with SrcR; it does not publish the old value. |
 | [SD.SMIN](../instructions/sd_smin.md) | `sd.smin<.{rl}> [SrcL], SrcR` | 32 | — | SD.SMIN atomically replaces the aligned 64-bit memory value with its signed minimum with SrcR; it does not publish the old value. |
@@ -65,7 +65,7 @@ Instructions in the **AMO** group of the LinxISA v0.58.7 catalog.
 | [SH.ADD](../instructions/sh_add.md) | `sh.add<.{rl}> [SrcL], SrcR` | 32 | — | SH.ADD atomically applies width-sized modular add and does not publish the old value. |
 | [SH.SUB](../instructions/sh_sub.md) | `sh.sub<.{rl}> [SrcL], SrcR` | 32 | — | SH.SUB atomically applies width-sized modular sub and does not publish the old value. |
 | [SW.ADD](../instructions/sw_add.md) | `sw.add<.{rl}> [SrcL], SrcR` | 32 | — | SW.ADD atomically replaces the aligned 32-bit memory value with its modular sum with SrcR; it does not publish the old value. |
-| [SW.CLR](../instructions/sw_clr.md) | `sw.clr<.{rl}> [SrcL], SrcR` | 32 | — | SW.CLR atomically replaces the aligned 32-bit memory value with its bitwise clear of SrcR; it does not publish the old value. |
+| [SW.AND](../instructions/sw_and.md) | `sw.and<.{rl}> [SrcL], SrcR` | 32 | — | SW.AND atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value. |
 | [SW.OR](../instructions/sw_or.md) | `sw.or<.{rl}> [SrcL], SrcR` | 32 | — | SW.OR atomically replaces the aligned 32-bit memory value with its bitwise OR with SrcR; it does not publish the old value. |
 | [SW.SMAX](../instructions/sw_smax.md) | `sw.smax<.{rl}> [SrcL], SrcR` | 32 | — | SW.SMAX atomically replaces the aligned 32-bit memory value with its signed maximum with SrcR; it does not publish the old value. |
 | [SW.SMIN](../instructions/sw_smin.md) | `sw.smin<.{rl}> [SrcL], SrcR` | 32 | — | SW.SMIN atomically replaces the aligned 32-bit memory value with its signed minimum with SrcR; it does not publish the old value. |

@@ -14,6 +14,7 @@ from manual_scoped import (
     validate_coverage,
 )
 from manual_scoped_zh import role_zh
+from manual_tag import set_active_commit
 
 PTO_ROOT = Path("/Users/zhoubot/.codex/worktrees/pto-spec/published-0591-source")
 
@@ -34,6 +35,8 @@ class ManualScopedTest(unittest.TestCase):
         self.assertEqual(build(PTO_ROOT), expected)
 
     def test_scoped_contract_does_not_overstate_scope(self):
+        set_active_commit("7ca9f1db1c79f7434493df1a6ba075e52598fe68")
+        self.addCleanup(set_active_commit, None)
         rows = json.loads((ROOT / "isa/v0.59/state/pto_scalar_forms.json").read_text())[
             "scoped_forms"
         ]

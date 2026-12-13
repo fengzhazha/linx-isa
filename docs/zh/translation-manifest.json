@@ -775,7 +775,7 @@
     },
     "isa/blockIntro/sys_block/atomic.md": {
       "source_sha256": "2acf64e814abcbf591d0ae80be1dbf45e05d33037e068b8476bb38c7a53201af",
-      "translation_sha256": "0c201aa83e776701f977e654c67eafb9bdd4aceaaebc44983de873eb2b8ce39a"
+      "translation_sha256": "4d99e9cbfeeba37509cc99f004d8e6faf6ff66fa44a9918ca4dda25fbbe641a0"
     },
     "isa/blockIntro/sys_block/cachemaintain.md": {
       "source_sha256": "6598457be3f0ccf26cc43737f6948b29d9f9659e643a4019bb22a7c11e2dde93",
@@ -791,7 +791,7 @@
     },
     "isa/blockIntro/sys_block/instlist.md": {
       "source_sha256": "496b0915d7d1067bd47b1d7e4e0971d562940887be764f9d4d11008e674fc456",
-      "translation_sha256": "9f51ec8f5e317b0d4875b63ae67c0778915409ca8c278165d623f18b7e0cd77b"
+      "translation_sha256": "6995d30675734918d631df22414d235146274661caa643899dc4a94643274a5c"
     },
     "isa/blockIntro/sys_block/intro.md": {
       "source_sha256": "f5041b2795fa5c6ec2430f3754dad16f95e56231cf07ecaaac7b0e6847c1c671",
@@ -1159,7 +1159,7 @@
     },
     "isa/header/B.HINT.md": {
       "source_sha256": "89f32479cea16bf58a4ee9a7fb7a01c241527f1c7a099a5cc1a5704d74ebad61",
-      "translation_sha256": "6f391a251625de71d3369d6467e13361a7fff49dbff228d2ede1e0a1c82e28d5"
+      "translation_sha256": "cca7ed5101f7d60b5260a6d109f65b00c236964ec819154555db74bc96e90431"
     },
     "isa/header/B.IOR.md": {
       "source_sha256": "88455aea567d78f85597aad287599708d8b269b0df6c9b08c71385689f65fbbe",
@@ -3921,10 +3921,6 @@
       "source_sha256": "602dc4aa9903fe5a9818ac18af87ba60de4c53f4ee7ff1d096bb5c57ad3ddc57",
       "translation_sha256": "5af3cb2010470b4c7493f70901dcb610d8d4e0845de65bccdc0291f213ed30eb"
     },
-    "isa/inst/misa_s/LD.CLR.md": {
-      "source_sha256": "0460aa54af3e733186753e6a880685c7afaf266bf5d6f22ef3183488d2a69cfe",
-      "translation_sha256": "057f24e41a39750e9127295d1feaec895228a59e8cc0e0aa69e5df3c2f87e968"
-    },
     "isa/inst/misa_s/LD.OR.md": {
       "source_sha256": "40722192d4836b258bf847197f4bf8386026db140075f1af9551b093a97c06d5",
       "translation_sha256": "78ed9ffb6159be74d0480806f0f5dc390fecf60bbbdd15b45a526fef3f45210e"
@@ -3968,10 +3964,6 @@
     "isa/inst/misa_s/LW.ADD.md": {
       "source_sha256": "7c50c1a14fe597d91d15b58ac3f18725925b6b183acfbca8fc5a2d9521223233",
       "translation_sha256": "a8a4238d08fdac36f1423f8c645712104c2630d6e719979dec573fec9ea9cb2e"
-    },
-    "isa/inst/misa_s/LW.CLR.md": {
-      "source_sha256": "65c9fdbe5ed546dbd15c444b91abdf0211693e308b2cbd8110ff1bb965543393",
-      "translation_sha256": "75aa6b82fd1e256349f7bdf1c7eb6ac4eedaf53458bff44cba77ecf7c58f22c5"
     },
     "isa/inst/misa_s/LW.OR.md": {
       "source_sha256": "dffbbc9103fd1357dd02523fe5fd9cf47da2c4c3ba1adffbb6c7326d874dbe98",
@@ -4025,10 +4017,6 @@
       "source_sha256": "6aeea02697c769b33349a167335db4e52c58d9268065025819b1253a2b0e8628",
       "translation_sha256": "79c0ce61d2479d68d5b0c08c954f5aeba02aafd5663d170daec4cb193f649547"
     },
-    "isa/inst/misa_s/SD.CLR.md": {
-      "source_sha256": "7fc6b1b3dcf1e56af76965dafbab4a93d9eee95a679edb19506e404256510287",
-      "translation_sha256": "03f46af18a9d34ddacdfb739bbde79ceac76435fa4a1e2b6a3cfa872e8d57f36"
-    },
     "isa/inst/misa_s/SD.OR.md": {
       "source_sha256": "2e5ad63303d1611083e163f93201842cdd28050cc55d98319c7b212248348437",
       "translation_sha256": "879cbbf6801d42cb75360465aacb6690f84653282788ffb87c67d21d993f48f7"
@@ -4068,10 +4056,6 @@
     "isa/inst/misa_s/SW.ADD.md": {
       "source_sha256": "418e3ef25de6b6ae8346d11fb9b22305b79afe190038ba8442a9e0fdab6cb43e",
       "translation_sha256": "da190e0f364544f2d02ca3d58151b26a6bc1aefa2fbaf9bf7535fd23844c7dc1"
-    },
-    "isa/inst/misa_s/SW.CLR.md": {
-      "source_sha256": "a78d234da1a199f105073465bb415b1398d65354f123efa780929688559c6224",
-      "translation_sha256": "664757105fbf9d8d37ba692012d4c4dca1aa49c2f3ad73960af68520cc313764"
     },
     "isa/inst/misa_s/SW.OR.md": {
       "source_sha256": "feecdf938b905e080ba9427d5a1f0fe058710cf315bc89590adfc4c3db215163",
@@ -6301,10 +6285,6 @@
       "source_sha256": "a700875035a5b65e7717c823e11410ebe1c3a978b1805487a77832db1a73cfd5",
       "translation_sha256": "f471bd238bfec21226f32ff8dc2f97da3c55aa7ad081d291b2298f28754e6cde"
     },
-    "isa/instructions/ld_clr.md": {
-      "source_sha256": "ba52a4f8fb2449c97423e9effc881285d1b7c37e10699aabf35c459759cff8e7",
-      "translation_sha256": "f01e76bd6729debbc7078c5939fdf7c33ba7fd0f4430ed0c0363fe15bb45ee9f"
-    },
     "isa/instructions/ld_or.md": {
       "source_sha256": "0139497780de9d078283cde5bf8a6cf8689ac9f769f4ea5c3ddc8b62fb0c7dd1",
       "translation_sha256": "857393a607c9aea5c5e64d5d940c6b4a0b63ebf268ccc61646e6219ab0d53826"
@@ -6404,10 +6384,6 @@
     "isa/instructions/lw_add.md": {
       "source_sha256": "9aebf7eb5444585af8b859fbb930087ff299d162e42aed125feaf3d338ceb9f2",
       "translation_sha256": "f5e94b6a6fd9fc84bd40b698ded93f07ea158b858c22b3f8cc6d14b7b56c048d"
-    },
-    "isa/instructions/lw_clr.md": {
-      "source_sha256": "f72b50688659c44136d555077c7b630f395b69a8b76d2943516f45f6e74ec75f",
-      "translation_sha256": "89c5d7b2c9a2c92309c146d2e60e6242f17bfbed6daab46e57f8a8557833ccf0"
     },
     "isa/instructions/lw_or.md": {
       "source_sha256": "eb91dda229d1ea8c69285fc93a0849df4b7ce92f7ce2cfe994167ba54bf02d51",
@@ -6592,10 +6568,6 @@
     "isa/instructions/sd_add.md": {
       "source_sha256": "540f4174fcaeb488fdb586121a0910ab2cbf5df483ee08bb58cfcc5cb35df10d",
       "translation_sha256": "21dccc1ec57ad7052b2f9d4d58bfbb4b9ecc55b75238537c5cd371b5a2b314da"
-    },
-    "isa/instructions/sd_clr.md": {
-      "source_sha256": "35ce77aec64baf394850e19f0e65da29b8407aa4645c93fe73050c43f7dd2713",
-      "translation_sha256": "33579e1a672f3cdf2b32372e2088f3d3d09e60543e39d6e64b8237e71d8f3cf8"
     },
     "isa/instructions/sd_or.md": {
       "source_sha256": "cd3f16205fcfec1a00b5a5a9367acb5a3d08ff1c5536b00b97c7a088ae28cf93",
@@ -6812,10 +6784,6 @@
     "isa/instructions/sw_add.md": {
       "source_sha256": "6d8460f72f78d321022f2c1c66ac8b3e78ad4c898c850c3721b8076651ae6637",
       "translation_sha256": "359b9b9d6fc137ba64b16475f0f580bbadc162cb9190855c2f66f3bce1f7f2c1"
-    },
-    "isa/instructions/sw_clr.md": {
-      "source_sha256": "e629ca5ab3771e2b22c595309bd41b195ebde4c8e79d0595f5d89b67662f07d6",
-      "translation_sha256": "42d6f619ee07fa05bf1dd6db8ad41f3eb6aeb421b8233c5ae5ea7f92f611a277"
     },
     "isa/instructions/sw_or.md": {
       "source_sha256": "8e64fb46047449f28aeeaa404f8ee00e3fe0bf33fe4cb4dd0eac9c1aea9c1459",
@@ -7671,7 +7639,7 @@
     },
     "isa/instset/standardInstrs.md": {
       "source_sha256": "0cf4b126739dd7d4554951e59472ee0884de754b86801607840eef3cdb7cce3e",
-      "translation_sha256": "1b6ce93496c4842eaaf65a6125be452676fd4b2c5535a9c6439db6eca6551a46"
+      "translation_sha256": "ba35e4c73de54542e003d3bb1311cbffa572d350cf30016e02f983c5d8bd3ee6"
     },
     "isa/model/BCC.md": {
       "source_sha256": "94dcd5587b2ec6371df5a793a9056f59a004f1aea048dabcb09bd35ef2041a4b",
@@ -7798,7 +7766,7 @@
       "translation_sha256": "b0df50a4927f2d360457f41ee28ddbe9fcfeca7ca7de5086a4d8a17163e73e5e"
     },
     "isa/register/ssr/EBSTATEP.md": {
-      "source_sha256": "477bd9241f57c1293b4f54fda68c7c3a8c81ee6e8e206248790e14cee6527aa7",
+      "source_sha256": "f7bf40f1fb9c07e4bef91898ac21e0ad14633d69b26eee47a509e820e03d7e84",
       "translation_sha256": "d6bdfb4e1f6a0e8aa014ed8119715f57c3e8ffdcad075ba3d96d07452f17ffaf"
     },
     "isa/register/ssr/ECONFIG.md": {
@@ -8216,11 +8184,19 @@
     "isa/header/B.NEXT.md",
     "isa/header/tileblock/ERCOV.md",
     "isa/header/tileblock/ESAVE.md",
+    "isa/inst/misa_s/LD.CLR.md",
+    "isa/inst/misa_s/LW.CLR.md",
+    "isa/inst/misa_s/SD.CLR.md",
+    "isa/inst/misa_s/SW.CLR.md",
     "isa/instructions/b_arg.md",
     "isa/instructions/bstart_call.md",
     "isa/instructions/bstart_cube.md",
     "isa/instructions/bstart_fixp.md",
-    "isa/instructions/c_b_dim.md"
+    "isa/instructions/c_b_dim.md",
+    "isa/instructions/ld_clr.md",
+    "isa/instructions/lw_clr.md",
+    "isa/instructions/sd_clr.md",
+    "isa/instructions/sw_clr.md"
   ],
   "validation": {
     "forbidden_placeholder_pattern": "ZXTER[M]EN",

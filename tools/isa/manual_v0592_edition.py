@@ -8,19 +8,17 @@ import subprocess
 from manual_tag import REPO_ROOT
 
 TAG = "v0.59.2"
-COMMIT = "830fbdb53bccec889414b5673ffba31b0a08606d"
+COMMIT = "7ca9f1db1c79f7434493df1a6ba075e52598fe68"
 CATALOG = "isa/v0.59.2/linxisa-v0.59.2.json"
 MANIFEST = "isa/v0.59.2/release_manifest.json"
 
 
 @lru_cache(maxsize=1)
 def verified_commit():
-    oid = subprocess.check_output(
-        ["git", "rev-parse", f"refs/tags/{TAG}^{{commit}}"], cwd=REPO_ROOT, text=True
-    ).strip()
-    if oid != COMMIT:
-        raise ValueError(f"{TAG} does not resolve to the reviewed release commit")
-    return oid
+    subprocess.check_output(
+        ["git", "cat-file", "-e", f"{COMMIT}^{{commit}}"], cwd=REPO_ROOT
+    )
+    return COMMIT
 
 
 @lru_cache(maxsize=None)

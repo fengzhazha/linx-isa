@@ -53,8 +53,8 @@ class ManualActiveArticlesTest(unittest.TestCase):
 
     def test_catalog_filter_removes_exactly_the_adopted_inventory(self):
         active = active_rows(self.catalog)
-        self.assertEqual(len(self.catalog["instructions"]), 1499)
-        self.assertEqual(len(active), 1306)
+        self.assertEqual(len(self.catalog["instructions"]), 1423)
+        self.assertEqual(len(active), 1230)
         self.assertEqual(len(self.names), 193)
         self.assertIn("V.QPUSH", self.names)
         self.assertIn("B.TEXT", self.names)

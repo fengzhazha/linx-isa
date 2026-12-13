@@ -317060,7 +317060,8 @@
         "namespace": "register-or-identifier",
         "widths": [
           12
-        ]
+        ],
+        "documented_only": true
       },
       "Layout": {
         "namespace": "selector",
@@ -317621,7 +317622,6 @@
         "scale": 1,
         "signed": true,
         "widths": [
-          5,
           12,
           17,
           25,

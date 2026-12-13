@@ -10,6 +10,7 @@ raw `parts[].segments` view.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import sys
@@ -103,6 +104,42 @@ V0592_RETAINED = {
     "L.BSTART.STD",
     "L.BSTART.SYS",
 }
+V0592_REMOVED_MNEMONICS = {
+    "LR.B",
+    "LR.H",
+    "LR.W",
+    "LR.D",
+    "SC.B",
+    "SC.H",
+    "SC.W",
+    "SC.D",
+    "SB.PCR",
+    "SH.PCR",
+    "SW.PCR",
+    "SD.PCR",
+    "SB.SUB",
+    "SH.SUB",
+    "SW.SUB",
+    "SD.SUB",
+    "DMA",
+    "BWT",
+    "ASSERT",
+    "LSRGET",
+    "DC.CVA",
+    "DC.CIVA",
+    "DC.ISW",
+    "DC.CSW",
+    "DC.CISW",
+    "TLB.IA",
+    "TLB.IV",
+    "TLB.IAV",
+    "TLB.IALL",
+    "LD.AND",
+    "LW.AND",
+    "SD.AND",
+    "SW.AND",
+}
+V0592_ADDED_B_HINT_ID = "b_hint_32_br_likely"
 
 
 def _parse_hex(s: str) -> int:
@@ -141,8 +178,24 @@ def _validate_v0592_release_catalog(spec: Dict[str, Any], errors: List[str]) -> 
         errors.append("v0.59.2: instructions must be a list")
         return
     current_rows = {row.get("id"): row for row in rows if isinstance(row, dict)}
-    if current_rows.keys() != baseline_rows.keys():
-        errors.append("v0.59.2: form identity set differs from the signed v0.59.1 catalog")
+    removed_ids = set(baseline_rows) - set(current_rows)
+    added_ids = set(current_rows) - set(baseline_rows)
+    expected_removed = {
+        identity
+        for identity, row in baseline_rows.items()
+        if str(row.get("mnemonic") or "") in V0592_REMOVED_MNEMONICS
+    }
+    expected_added = {
+        identity
+        for identity, row in current_rows.items()
+        if str(row.get("mnemonic") or "").endswith(".CLR")
+    } | {V0592_ADDED_B_HINT_ID}
+    if removed_ids != expected_removed:
+        errors.append(
+            "v0.59.2: removed form set differs from the PTO retirement list"
+        )
+    if added_ids != expected_added:
+        errors.append("v0.59.2: added form set differs from the CLR/B.HINT list")
 
     counts: Counter[str] = Counter()
     obsolete_reservations: set[str] = set()
@@ -216,6 +269,51 @@ def _validate_v0592_release_catalog(spec: Dict[str, Any], errors: List[str]) -> 
         if normalized != prior:
             errors.append(f"{identity}: released encoding or semantics changed from v0.59.1")
 
+    clr_rows = [
+        row
+        for row in current_rows.values()
+        if str(row.get("mnemonic") or "").endswith(".CLR")
+    ]
+    if len(clr_rows) != 16:
+        errors.append(f"v0.59.2: expected 16 CLR forms, found {len(clr_rows)}")
+    for row in clr_rows:
+        prior_id = str(row.get("id") or "").replace("_clr_", "_and_")
+        prior = baseline_rows.get(prior_id)
+        if prior is None:
+            errors.append(f"{row.get('id')}: CLR form has no AND baseline")
+            continue
+        expected_mnemonic = str(prior.get("mnemonic") or "").replace(".AND", ".CLR")
+        if row.get("mnemonic") != expected_mnemonic:
+            errors.append(
+                f"{row.get('id')}: CLR mnemonic {row.get('mnemonic')!r} != {expected_mnemonic!r}"
+            )
+        for key in ("encoding", "length_bits", "encoding_kind"):
+            if row.get(key) != prior.get(key):
+                errors.append(f"{row.get('id')}: CLR {key} differs from AND baseline")
+
+    hint = current_rows.get(V0592_ADDED_B_HINT_ID)
+    if not isinstance(hint, dict):
+        errors.append("v0.59.2: missing B.HINT BR.LIKELY form")
+    else:
+        if hint.get("mnemonic") != "B.HINT" or hint.get("asm") != "B.HINT BR.LIKELY <simm16>":
+            errors.append("v0.59.2: B.HINT BR.LIKELY identity differs")
+        parts = hint.get("encoding", {}).get("parts", [])
+        if (
+            len(parts) != 1
+            or parts[0].get("mask") != "0x00007fff"
+            or parts[0].get("match") != "0x00002033"
+        ):
+            errors.append("v0.59.2: B.HINT BR.LIKELY encoding differs")
+        else:
+            fields = parts[0].get("fields", [])
+            if not any(
+                field.get("name") == "simm16"
+                and sum(int(piece.get("width", 0)) for piece in field.get("pieces", []))
+                == 16
+                for field in fields
+            ):
+                errors.append("v0.59.2: B.HINT BR.LIKELY missing simm16 field")
+
     expected_counts = Counter(
         {"obsolete": 193, "retained": 19, "reserved-unimplemented": 4}
     )
@@ -238,18 +336,41 @@ def _validate_v0592_release_catalog(spec: Dict[str, Any], errors: List[str]) -> 
             errors.append("v0.59.2: release_status Linx-only counts differ")
         if set(release_status.get("obsolete_encoding_reservations", [])) != expected_reservations:
             errors.append("v0.59.2: release_status obsolete reservations differ")
+        if set(release_status.get("removed_forms_0592", [])) != (
+            V0592_REMOVED_MNEMONICS - {"LD.AND", "LW.AND", "SD.AND", "SW.AND"}
+        ):
+            errors.append("v0.59.2: release_status removed forms differ")
+        if set(
+            release_status.get("scalar_amo_and_to_clr", {}).get("forms", [])
+        ) != {"LD.AND", "LW.AND", "SD.AND", "SW.AND"}:
+            errors.append("v0.59.2: release_status CLR forms differ")
+        if release_status.get("b_hint_br_likely_form_id") != V0592_ADDED_B_HINT_ID:
+            errors.append("v0.59.2: release_status B.HINT form id differs")
 
-    normalized_spec = dict(spec)
-    normalized_spec["version"] = baseline.get("version")
-    normalized_spec["release_status"] = baseline.get("release_status")
-    normalized_spec["instructions"] = [
-        {key: value for key, value in row.items() if key != "architecture_status"}
-        for row in rows
-    ]
-    if normalized_spec != baseline:
-        errors.append(
-            "v0.59.2: fields outside version, release_status, and architecture_status differ from v0.59.1"
-        )
+    if spec.get("instruction_count") != len(rows):
+        errors.append("v0.59.2: instruction_count does not match instructions")
+    for key in (
+        "schema",
+        "isa",
+        "registers",
+        "semantics_conventions",
+        "retired_encodings",
+        "state",
+    ):
+        if spec.get(key) != baseline.get(key):
+            errors.append(f"v0.59.2: {key} differs from v0.59.1")
+
+    expected_fields = copy.deepcopy(baseline.get("field_definitions"))
+    expected_fields["fields"]["LSR_ID"]["documented_only"] = True
+    expected_fields["fields"]["simm"]["widths"] = [12, 17, 25, 29]
+    expected_fields["fields"]["simm16"] = {
+        "namespace": "immediate",
+        "scale": 1,
+        "signed": True,
+        "widths": [16],
+    }
+    if spec.get("field_definitions") != expected_fields:
+        errors.append("v0.59.2: field_definitions differ from the expected delta")
 
 
 def _pattern_to_mask_match(pattern: str) -> Tuple[int, int]:

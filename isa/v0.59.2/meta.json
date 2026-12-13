@@ -48,7 +48,7 @@
     },
     "catalog": {
       "path": "isa/v0.59.2/linxisa-v0.59.2.json",
-      "sha256": "dc282185a5f3f78b140cd8fa41b4123ea5b4b3131fb21812f886f33d07ccfa7f"
+      "sha256": "6b1fa3a02aee6fc46b47ef943519b51a6d008c1effc5d29d6bb7b583840de116"
     },
     "pto_lock": {
       "path": "isa/v0.59/pto-spec.lock.json",

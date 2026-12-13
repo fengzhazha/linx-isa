@@ -1,4 +1,4 @@
-# LD.CLR
+# SW.AND
 
 <div class="insn-header">
 
@@ -11,14 +11,14 @@
 
 ## Assembly Syntax
 
-- `ld.clr<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}`
+- `sw.and<.{rl}> [SrcL], SrcR`
 
 ## Encoding
 
 <div class="enc-diagram">
 
 <figure>
-<img src="../wavedrom/enc_ld_clr.svg" alt="LD.CLR encoding" width="100%" />
+<img src="../wavedrom/enc_sw_and.svg" alt="SW.AND encoding" width="100%" />
 <figcaption>Bitfield encoding diagram. MSB is on the left, LSB on the right.</figcaption>
 </figure>
 
@@ -26,23 +26,23 @@
 
 ## Description
 
-LD.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.
+SW.AND atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value.
 
 ## Pseudocode (informative)
 
 ```c
-// Execute LD.CLR as defined by the AMO semantics.
+// Execute SW.AND as defined by the AMO semantics.
 ```
 
 ## Encoding Notes
 
-- `LD.CLR atomically stores the width-sized bitwise clear and publishes the prior memory value.`
+- `SW.AND atomically replaces the aligned 32-bit memory value with its bitwise AND with SrcR; it does not publish the old value.`
 
 ## Full Catalog Forms
 
 | Assembly | Length | Decode |
 |----------|--------|--------|
-| `ld.clr<.{aq, rl, f, aqrl, aqf, rlf, aqrlf}> [SrcL], SrcR, {->t, ->u, ->Rd}` | 32 | — |
+| `sw.and<.{rl}> [SrcL], SrcR` | 32 | — |
 
 <div class="insn-nav">
 
